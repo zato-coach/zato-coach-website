@@ -1,0 +1,52 @@
+# Builds the site and publishes it on GitHub Pages.
+# Development is in the private repository. The site is built and deployed in the public repository
+# (zato-coach/zato-coach-website): both jobs run only there.
+# The build step stops while a legal page has no text (`body` in content/legal.yaml),
+# and while content/site.yaml does not say that the demo workspace is public (`demo_public`).
+# The deploy job needs the setting "Pages > Build and deployment > Source: GitHub Actions" of the public repository.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time. A deployment that runs is not cancelled.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'zato-coach/zato-coach-website'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build -- --publish
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  # A run on request can start on any branch. Only main is deployed.
+  deploy:
+    needs: build
+    if: github.repository == 'zato-coach/zato-coach-website' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

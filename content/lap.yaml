@@ -1,0 +1,20 @@
+# The four steps of the coaching loop. The first screen and the loop section both show them.
+# `at` is the place on the lap: 0 is the start line, 1 is one full lap.
+# The loop section shows `note` next to the name.
+stations:
+  - id: plan
+    name: Plan
+    note: with the coach
+    at: 0
+  - id: train
+    name: Train
+    note: your part
+    at: 0.25
+  - id: review
+    name: Review
+    note: with the coach
+    at: 0.5
+  - id: learn
+    name: Learn
+    note: what stays
+    at: 0.75

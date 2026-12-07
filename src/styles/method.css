@@ -1,0 +1,460 @@
+/* Under the hood: what the coach loads, as a pyramid. A page that is lit is loaded. */
+
+.method {
+  --travel: 72svh;
+}
+
+.method__stage {
+  padding-block: clamp(72px, 12vh, 128px);
+  gap: clamp(28px, 5vh, 56px);
+}
+
+/*
+ * The pyramid. Its tiers are rows, from the tip to the base. Each layer
+ * stands next to the tiers that it loads. On a narrow window the first layer
+ * is above the pyramid and the other two are below it. On a wide window the
+ * layers are at its left.
+ */
+
+.pyramid {
+  --doc: 18px;
+  --between: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--between);
+}
+
+/* A tier: its box, and at its side where its files come from. */
+
+.tier {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(min-content, var(--share)) minmax(0, 1fr);
+  align-items: center;
+}
+
+.tier--tip {
+  --share: 46%;
+}
+
+.tier--context {
+  --share: 58%;
+}
+
+.tier__box {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px clamp(16px, 2.4vw, 30px);
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--bg);
+}
+
+.tier--base {
+  display: block;
+}
+
+.tier--base .tier__box {
+  justify-content: start;
+  padding: 12px 14px 14px;
+}
+
+.tier__group {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+.tier__name {
+  font: 400 calc(0.6875 * var(--figure-rem)) / 1.3 var(--mono);
+  white-space: nowrap;
+  color: var(--fg-soft);
+}
+
+.tier__docs {
+  display: flex;
+  align-items: end;
+  gap: 4px;
+}
+
+/* Where the files of a tier come from, and the way from there to the tier: a line with a head at the tier. */
+
+.tier__from {
+  --draw: 1;
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.tier--tip .tier__from {
+  --draw: var(--state-plugin, 1);
+}
+
+.tier--context .tier__from {
+  --draw: var(--state-always, 1);
+}
+
+.tier__way {
+  position: relative;
+  flex: 1 1 14px;
+  min-width: 14px;
+  margin-left: 4px;
+  border-top: 1px solid var(--accent);
+  transform-origin: right;
+  transform: scaleX(var(--draw));
+}
+
+.tier__way::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -0.5px;
+  width: 6px;
+  height: 6px;
+  border: solid var(--accent);
+  border-width: 0 0 1px 1px;
+  transform: translate(1px, -50%) rotate(45deg);
+}
+
+/* The workspace holds the base too: a second way, from its name down to the base. */
+
+.tier__from--workspace {
+  --at: 24px;
+}
+
+.tier__from--workspace::after {
+  content: '';
+  position: absolute;
+  right: var(--at);
+  top: 50%;
+  bottom: calc(-1 * var(--between));
+  border-left: 1px solid var(--accent);
+  transform-origin: top;
+  transform: scaleY(var(--draw));
+}
+
+.tier__from--workspace::before {
+  content: '';
+  position: absolute;
+  right: calc(var(--at) - 2.5px);
+  bottom: calc(1.25px - var(--between));
+  width: 6px;
+  height: 6px;
+  border: solid var(--accent);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  opacity: clamp(0, calc(var(--draw) * 4 - 3), 1);
+}
+
+.source {
+  position: relative;
+  z-index: 1;
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 5px 10px 6px;
+  border: 1px dashed var(--rule);
+  border-radius: 3px;
+  background: var(--bg);
+  opacity: clamp(0, calc(var(--draw) * var(--text-rise)), 1);
+}
+
+.source__name {
+  font: 500 calc(0.75 * var(--figure-rem)) / 1.35 var(--mono);
+}
+
+.source__note {
+  font: 400 calc(0.6875 * var(--figure-rem)) / 1.35 var(--mono);
+  color: var(--fg-soft);
+}
+
+.doc--part {
+  aspect-ratio: 22 / 23;
+}
+
+/* One page. `--q` is how far it is lit. */
+
+.doc {
+  --q: 0;
+  --inset: 3px;
+  position: relative;
+  flex: none;
+  width: var(--doc);
+  aspect-ratio: 22 / 29;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.doc[data-layer='persona'] {
+  --q: var(--state-plugin, 1);
+}
+
+.doc[data-layer='always'] {
+  --q: var(--state-always, 1);
+}
+
+.doc[data-layer='start'] {
+  --q: clamp(0, calc(var(--state-start, 1) * var(--count) - var(--i)), 1);
+}
+
+.doc[data-layer='need'] {
+  --q: var(--state-need, 1);
+}
+
+.doc__top,
+.doc__text {
+  position: absolute;
+  left: var(--inset);
+  right: var(--inset);
+}
+
+.doc__top {
+  top: var(--inset);
+  height: 24%;
+  background: var(--rule);
+}
+
+.doc__text {
+  top: calc(24% + 2 * var(--inset) + 1px);
+  bottom: var(--inset);
+  background: repeating-linear-gradient(to bottom, var(--rule) 0 1px, transparent 1px 4px);
+}
+
+.doc__top::after,
+.doc__text::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: var(--q);
+}
+
+.doc__top::after {
+  background: var(--accent);
+}
+
+.doc__text::after {
+  background: repeating-linear-gradient(to bottom, var(--accent) 0 1px, transparent 1px 4px);
+}
+
+/* At session start only the frontmatter is read. */
+.doc[data-layer='start'] .doc__text::after {
+  display: none;
+}
+
+.doc:is([data-layer='persona'], [data-layer='always'], [data-layer='need']) {
+  border-color: color-mix(in srgb, var(--accent) calc(var(--q) * 100%), var(--rule));
+}
+
+/* A layer: how it lights a page, its name, how many files it loads, and what they are. */
+
+.layer {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-block: 6px 12px;
+  transition: opacity 220ms var(--ease);
+}
+
+.layer__name {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  font: 500 0.75rem/1.3 var(--mono);
+  color: var(--accent);
+}
+
+.layer__name,
+.layer__number {
+  transition: color 220ms var(--ease);
+}
+
+.layer__key {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+}
+
+/* The page in front of the name of a layer is lit as the layer lights a page. A file on disk is not lit. */
+.layer__key .doc {
+  --inset: 2px;
+  width: 12px;
+}
+
+.layer__key .doc:not([data-layer='disk']) {
+  --q: 1;
+}
+
+.layer__count {
+  font: 400 0.75rem/1.3 var(--mono);
+  color: var(--fg-soft);
+}
+
+.layer__number {
+  margin-right: 0.15em;
+  font: 500 clamp(1.75rem, 1.3rem + 1.2vw, 2.25rem) / 1 var(--serif);
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.layer__line {
+  max-width: 24rem;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--fg-soft);
+}
+
+/* A layer that is not loaded yet is grey. Its text keeps the contrast that text needs. */
+.method[data-live] .layer:not([data-on]) {
+  opacity: 0.75;
+}
+
+.method[data-live] .layer:not([data-on]) :is(.layer__name, .layer__number) {
+  color: var(--fg-soft);
+}
+
+/* What the pyramid stands on: the rules of the workspace. */
+
+.ground {
+  display: grid;
+  gap: 10px clamp(20px, 3vw, 44px);
+  margin-top: clamp(6px, 1.4vh, 14px);
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  opacity: clamp(0, calc(var(--p, 1) * var(--text-rise)), 1);
+}
+
+.ground__note {
+  max-width: 26rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--fg-soft);
+}
+
+.ground__note b {
+  display: block;
+  margin-bottom: 3px;
+  font: 500 0.75rem/1.3 var(--mono);
+  color: var(--fg);
+}
+
+@media (min-width: 720px) {
+  .ground {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  /*
+   * The layers are the column at the left. The rows of the tip and of
+   * `context/` have the same height: the lines to them count on it.
+   */
+  .pyramid {
+    --doc: clamp(22px, 2.3vw, 33px);
+    --side: clamp(24px, 3vw, 44px);
+    /* How far below the top of its row the name of a layer has its middle. */
+    --line: 14px;
+    grid-template-columns: clamp(14.5rem, 26vw, 19rem) minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr auto auto auto;
+    column-gap: var(--side);
+  }
+
+  .tier {
+    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr) minmax(var(--share), auto) minmax(0, 1fr);
+  }
+
+  .tier--tip {
+    --share: 24%;
+    grid-row: 1;
+  }
+
+  .tier--context {
+    --share: 46%;
+    grid-row: 2;
+  }
+
+  .tier--base {
+    grid-row: 3 / span 2;
+  }
+
+  .tier__box {
+    grid-column: 2;
+  }
+
+  .tier--tip .tier__group,
+  .tier--context .tier__group {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tier__from {
+    grid-column: 3;
+  }
+
+  .tier__docs {
+    gap: 6px;
+  }
+
+  .layer {
+    grid-column: 1;
+  }
+
+  .layer--always {
+    grid-row: 1 / span 2;
+  }
+
+  .layer--start {
+    grid-row: 3;
+  }
+
+  .layer--need {
+    grid-row: 4;
+  }
+
+  /* A line from the name of a layer to its tier: to the edge of the pyramid, then on to the box. */
+
+  .layer__name::after {
+    content: '';
+    flex: 1;
+    margin-right: calc(-1 * var(--side));
+    border-top: 1px solid var(--rule);
+  }
+
+  .tier--tip::before,
+  .tier--context::before {
+    content: '';
+    grid-column: 1;
+    grid-row: 1;
+    border: 0 solid var(--rule);
+  }
+
+  .tier--tip::before {
+    align-self: start;
+    margin-top: var(--line);
+    border-top-width: 1px;
+  }
+
+  /* One layer loads the tip and `context/`: the line to `context/` branches off the line to the tip, one row above. */
+  .tier--context::before {
+    justify-self: end;
+    align-self: stretch;
+    width: 24px;
+    margin-top: calc(-1 * var(--between));
+    border-width: 0 0 1px 1px;
+    transform: translateY(calc(-100% + var(--between) + var(--line)));
+  }
+
+  .ground {
+    grid-column: 1 / -1;
+    grid-row: 5;
+  }
+}

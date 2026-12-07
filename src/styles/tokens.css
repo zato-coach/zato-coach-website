@@ -1,0 +1,63 @@
+:root {
+  /* Brand colours, from src/brand. */
+  --petrol: #0e6f78;
+  --lagoon: #5fd0cc;
+  --ink: #132326;
+  --mist: #e6f0ee;
+
+  /* Site colours. */
+  --paper: #f3f6f4;
+  --ink-soft: #4a5e62;
+  --line: #c8d5d2;
+  --deep: #0e1b1e;
+  --deep-raised: #14262a;
+  --deep-line: #2b4146;
+  --mist-soft: #9fb5b3;
+  --clay: #a8432a;
+  --coral: #f0977f;
+
+  /* Chart colours, one per series, in this order. Checked as a set with the palette validator of the chart method. */
+  --series-1: #a8432a;
+  --series-2: #2f6fc0;
+  --series-3: #12a39b;
+  --series-4: #c08a12;
+
+  --serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --gutter: clamp(20px, 5vw, 72px);
+  --page: 1240px;
+  /* The unit for a label that must fit a figure: the rem, and not more than a twentieth of the window width. A figure follows the window, not the font size of the browser. */
+  --figure-rem: min(1rem, 5vw);
+  --header: 60px;
+  --ease: cubic-bezier(0.3, 0, 0.1, 1);
+  /* Text that a state of a graphic brings in has its full colour after one third of the state. */
+  --text-rise: 3;
+  /* The rest of a stage that stays in view, in window heights: the page scrolls this far with the graphic of the stage complete, and nothing changes. */
+  --rest: 0.3;
+
+  /* Tone of the current section. Dark sections override these. */
+  --bg: var(--paper);
+  --bg-raised: #fff;
+  --fg: var(--ink);
+  --fg-soft: var(--ink-soft);
+  --rule: var(--line);
+  --accent: var(--petrol);
+  --warm: var(--clay);
+}
+
+[data-tone='mist'] {
+  --bg: var(--mist);
+  --bg-raised: var(--paper);
+  --rule: #b7cbc6;
+}
+
+[data-tone='dark'] {
+  --bg: var(--deep);
+  --bg-raised: var(--deep-raised);
+  --fg: var(--mist);
+  --fg-soft: var(--mist-soft);
+  --rule: var(--deep-line);
+  --accent: var(--lagoon);
+  --warm: var(--coral);
+}

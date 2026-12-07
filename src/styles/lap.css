@@ -1,0 +1,176 @@
+.lap {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+}
+
+.lap__body {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+  overflow-anchor: none;
+}
+
+/*
+ * A figure that the script holds (`data-carried` on its section, see
+ * LapCarry): the body stays in the window, and the section cuts it at its
+ * upper and lower edge. The transform of the script counts from the upper
+ * left corner. On the way each frame has a new transform: `will-change` lets
+ * the browser move the drawing that it has.
+ *
+ * `overflow-anchor` above: a body that the script takes leaves the flow of
+ * the page. A browser that keeps the scroll position by a part of the page
+ * must not take a part of a body for that.
+ */
+
+[data-carried] {
+  clip-path: inset(0 -100vmax);
+}
+
+[data-carried] .lap__body {
+  position: fixed;
+  transform-origin: 0 0;
+}
+
+[data-carried='way'] .lap__body {
+  will-change: transform;
+}
+
+/*
+ * The script sets `--leaving`, `--arriving` and `--zoom`. They do not inherit,
+ * so a new value gives a new style to the parts that draw from it and to no
+ * other part of the figure. The script sets `--leaving` and `--arriving` on
+ * the figure, and the body and the agent ask their parent for them. It sets
+ * `--zoom` on each part that keeps its size.
+ */
+
+@property --leaving {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --arriving {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --zoom {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+.lap__body,
+.lap__agent {
+  --leaving: inherit;
+  --arriving: inherit;
+}
+
+/*
+ * A part at a point of the track: a label, a tag, the counter. `--tx` and
+ * `--ty` say which side of the part is at the point. The part keeps its size
+ * around that point when the body is scaled.
+ */
+
+.lap__label,
+.lap__tag,
+.lap__counter {
+  position: absolute;
+  transform-origin: calc(-1 * var(--tx)) calc(-1 * var(--ty));
+  transform: translate(var(--tx), var(--ty)) scale(calc(1 / var(--zoom, 1)));
+}
+
+.lap__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lap__lane,
+.lap__tick,
+.lap__minute,
+.lap__next {
+  fill: none;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.lap__lane {
+  stroke: var(--rule);
+}
+
+.lap__tick {
+  stroke: var(--fg-soft);
+}
+
+.lap__tick[data-station='plan'] {
+  stroke: var(--fg);
+  stroke-width: 2px;
+}
+
+.lap__comet {
+  fill: var(--accent);
+}
+
+.lap__label {
+  padding: 0.35em 0.45em;
+  font: 500 calc(0.75 * var(--figure-rem)) / 1 var(--mono);
+  white-space: nowrap;
+  color: var(--fg);
+  transition: color 240ms var(--ease);
+}
+
+.js .lap[data-live] .lap__label:not([data-on]) {
+  color: var(--fg-soft);
+}
+
+.lap__label-note {
+  display: none;
+  margin-top: 0.5em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--fg-soft);
+}
+
+/* The robot head of the agent, in the lines of the mark. */
+
+.agent-head {
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.agent-head__skull {
+  fill: var(--bg);
+}
+
+.agent-head__dot {
+  fill: var(--accent);
+  stroke: none;
+}
+
+/*
+ * The agent in the infield: small inside the mark. `--grown` says how far it
+ * has grown to its full size. The track makes room for it.
+ */
+
+.lap__agent {
+  position: absolute;
+  width: calc((var(--small) + (var(--large) - var(--small)) * var(--grown, 0)) * 1cqi);
+  transform: translate(-50%, -50%);
+}
+
+.lap__svg,
+.lap__label {
+  opacity: clamp(0, calc((1 - var(--grown, 0)) * 2 - 1), 1);
+}

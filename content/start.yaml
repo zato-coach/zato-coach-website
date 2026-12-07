@@ -1,0 +1,64 @@
+menu: Start
+kicker: Start
+headline: Start your first lap.
+lead: >
+  Make your own workspace in the Claude desktop app or in a terminal.
+  To look around first, read [Bob's demo workspace](demo) on GitHub: a
+  workspace after seven weeks of coaching. Everything in it is fiction.
+needs:
+  label: What you need
+  link: "#q-needs"
+figure:
+  alt: The track of the Zato logo with the comet at the start line, before its first lap.
+  label: Lap 1
+# The ways to start. Each one is a list of steps. A step has a text, a line to
+# type, or both. `line` is a shell command or what you type into a field. `say`
+# is what you type to Claude Code. In a line, {plugin} is the plugin repository
+# from the links of site.yaml.
+# The steps follow the quickstart of the plugin README.
+choice: Way to start
+ways:
+  - id: app
+    title: Desktop app
+    steps:
+      - text: >
+          In the Claude desktop app, open **Plugins**, then **Add marketplace**,
+          then **Add from a repository**, and type the line below. Make sure
+          that the `coach` plugin from this marketplace is installed and active.
+        line: "{plugin}"
+      - text: >
+          Open the **Code** tab and start a new session (**+**). Below the chat
+          line, create or select an empty folder for your workspace.
+      - text: >
+          Type the line below. If the app does not detect it as a command, the
+          plugin is not active: activate it and try again.
+        say: /coach:onboard
+      - text: >
+          When the coach asks you to restart, start a new session in the same
+          folder. Then the connectors load.
+    after: >
+      Onboarding takes about 5 minutes. Then type `/coach:setup-profile` for
+      your profile: 10 to 15 minutes more.
+      [The quickstart](quickstart) has all steps.
+  - id: terminal
+    title: Terminal
+    steps:
+      - line: mkdir my-coaching-workspace && cd my-coaching-workspace
+      - line: claude plugin marketplace add {plugin} --scope project
+      - line: claude plugin install coach@zato-marketplace --scope project
+      - line: claude
+      - text: Then, in Claude Code
+        say: /coach:onboard
+      - text: >
+          After onboarding, exit Claude Code (`/exit`) and start it again, so
+          that the connectors load.
+        line: claude
+    after: >
+      Onboarding takes about 5 minutes. It creates the workspace files and sets
+      up your platform connectors. Then type `/coach:setup-profile` for your
+      profile: 10 to 15 minutes more.
+      [The quickstart](quickstart) has all steps.
+# The button next to each line. `done` shows after the line is on the clipboard.
+copy:
+  label: Copy
+  done: Copied

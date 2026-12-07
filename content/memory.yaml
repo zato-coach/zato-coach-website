@@ -1,0 +1,41 @@
+menu: The workspace
+headline: One folder, two readers.
+lead: >
+  What the coach knows about you is in a folder of Markdown files on your
+  machine. You read the pages. The coach finds them by their frontmatter and
+  follows the links.
+# The figure: the folder tree of the demo workspace, and one file of it as a
+# page. {files} and {folders} are counted from the snapshot of the demo workspace.
+tree:
+  label: Bob's workspace
+  note: "{files} Markdown files in {folders} folders, and the inbox. Git keeps the history."
+  hint: Choose a file to open it.
+  # Behind the number of a closed folder, for a screen reader.
+  holds:
+    one: Markdown file
+    many: Markdown files
+  # Behind the name of the inbox, the folder where Bob drops files. The coach
+  # files each of them as a record. `filed` is a link that opens one of these records.
+  inbox:
+    state: "empty:"
+    filed: files go to records/
+# The readers of a page. Each label marks the part of the page that the reader reads.
+readers:
+  you:
+    label: You read the page
+    note: in any editor, or in Obsidian.
+  coach:
+    label: The coach reads the frontmatter
+    note: and follows the links.
+  # A file of context/.
+  always:
+    label: The coach reads this page in full
+    note: at each session start.
+# A file without frontmatter that the coach does not read at each session start.
+plain: This file has no frontmatter.
+# The heading of the table of contents of a dossier.
+contents: Contents
+# In front of the files that a record keeps next to it.
+original:
+  one: "Original:"
+  many: "Originals:"

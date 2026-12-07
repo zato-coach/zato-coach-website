@@ -1,0 +1,47 @@
+# Page title, description, address and links of the site.
+title: "Zato: an AI health and training coach with a memory"
+description: >
+  Zato is an open-source AI health and training coach with a memory.
+  It runs in Claude Code and works with the training platforms you already use.
+
+# The address of the published site. Only the social preview, the canonical
+# link and the links of llms.txt use it: every other URL of the site is relative.
+url: https://zato.coach/
+social_image_alt: The Zato logo, a comet that runs one lap of a running track, and the line "A coach that happens to be an AI."
+# The line below the headline on the social preview image. `npm run images` draws the image.
+social_line: Open source. Runs in Claude Code.
+
+# Named links. The copy files point at them as [text](name) or `link: name`.
+links:
+  repository: https://github.com/zato-coach/zato-coach-plugin
+  issues: https://github.com/zato-coach/zato-coach-plugin/issues
+  demo: https://github.com/zato-coach/zato-coach-demo-workspace
+  quickstart: https://github.com/zato-coach/zato-coach-plugin#quickstart
+  requirements: https://github.com/zato-coach/zato-coach-plugin#requirements
+  privacy_notes: https://github.com/zato-coach/zato-coach-plugin#privacy
+  license: https://github.com/zato-coach/zato-coach-plugin/blob/main/LICENSE
+  user_guide: https://github.com/zato-coach/zato-coach-plugin/blob/main/docs/user-guide.md
+  platforms_guide: https://github.com/zato-coach/zato-coach-plugin/blob/main/docs/user-guide.md#your-platforms
+  skills_guide: https://github.com/zato-coach/zato-coach-plugin/blob/main/docs/user-guide.md#training-philosophies-and-other-skills
+  skill_library: https://github.com/zato-coach/zato-coach-plugin/tree/main/templates/skill-library
+  architecture: https://github.com/zato-coach/zato-coach-plugin/blob/main/docs/architecture.md
+  white_paper: https://github.com/zato-coach/zato-coach-plugin/blob/main/docs/agent-native-health-stack.md
+  home: ./
+  impressum: impressum.html
+  privacy: privacy.html
+  github_privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  linkedin_helge: https://www.linkedin.com/in/helge-e-8201041a7/
+  linkedin_josua: https://www.linkedin.com/in/josua-sassen/
+# If a visitor can open the demo workspace at its address (`demo` above): true
+# when that repository has its first release. The build for a publish stops
+# while this is false: the page links to the demo workspace.
+demo_public: true
+
+repository_label: Zato on GitHub
+# The name of the lockup of the header as a link.
+home_label: Zato, to the top of the main page
+menu_label: Sections
+# The button that pauses the motion that starts by itself. Its name says what a press does.
+motion:
+  pause: Pause motion
+  play: Play motion

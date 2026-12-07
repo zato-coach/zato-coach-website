@@ -1,0 +1,148 @@
+menu: Questions
+headline: Questions
+# Each question has an `id` that links can point at as #q-<id>, and an answer
+# of one or more paragraphs. `rows` adds a list of terms after the paragraphs.
+# In an answer, {platforms} are the names of the platforms in data.yaml.
+items:
+  - id: what
+    question: What is Zato?
+    answer:
+      - >
+        Zato is a plugin that turns Claude Code into a health and training
+        coach with a memory. You plan and review in a conversation with the
+        coach. You decide what you do with its suggestions.
+  - id: plugin
+    question: Is the plugin just a text instruction?
+    answer:
+      - >
+        No. The coach persona is one file. The plugin also brings the
+        commands, such as `/coach:plan` and `/coach:review`, three analysts
+        for studies, dashboards and tools, the platform connectors and the
+        template of your workspace. And it has code: hooks load your context
+        when a session starts and check each document that the coach writes,
+        and a query CLI finds and checks the documents of the workspace.
+        [Plugin architecture](architecture)
+  - id: commands
+    question: Do I need to learn commands?
+    answer:
+      - >
+        No. Talk to the coach as you would to a person. It starts a plan, a
+        review or the conclusion of a session itself when the conversation
+        calls for it. You can also type a command, for example
+        `/coach:review last week` or
+        `/coach:plan the next 6 weeks of strength, hypertrophy focus`. A plan
+        or a review takes any scope in plain words: one session, a week, a
+        block, a season, a topic or a focus. Onboarding, profile setup and
+        adding a connector run only when you type them.
+  - id: claude
+    question: Does it only work with Claude?
+    answer:
+      - >
+        Zato is a plugin for Claude Code. It does not run in ChatGPT, Gemini
+        or other agent harnesses yet. To help bring it to another harness,
+        [open an issue](issues) or a pull request in the
+        [plugin repository](repository).
+  - id: model
+    question: Which model should I use?
+    answer:
+      - >
+        The latest Opus or Fable model of Claude, at medium effort or higher.
+        A higher effort or the larger model gives better results: the advice
+        of the coach is only as good as the model. The plugin adds no training
+        knowledge. It brings a method, a framework and the workspace. To add
+        training knowledge, install a skill from the
+        [skill library](skill_library), or build your own. `/coach:skill-builder`
+        does both.
+  - id: sessions
+    question: Does the coach message me on its own?
+    answer:
+      - >
+        You start each session. Start Claude Code in your workspace folder and
+        the coach is there, and the session starts where the last one stopped.
+        Zato has no server, so it does not send you messages between sessions.
+  - id: data
+    question: Where does my data go?
+    answer:
+      - >
+        Zato has no server and collects no telemetry. Claude Code sends its
+        own usage metrics to Anthropic.
+    rows:
+      - term: The model provider
+        text: >
+          Anthropic by default. It gets the conversation: your messages, the
+          coach's answers, and every file and connector result the coach reads.
+      - term: Your training platforms
+        text: >
+          Local connectors run on your machine and call the platforms directly
+          with your credentials. A Claude-native connector or a remote MCP
+          server runs at its provider, which gets your sign-in or key.
+      - term: Your git remote
+        text: >
+          It gets the workspace if you add one. The default is a local
+          repository without a remote.
+      - term: Your machine
+        text: >
+          It keeps the workspace, your API keys in the gitignored `.env` file
+          and the session transcripts.
+    more: "[Privacy in the README](privacy_notes)"
+  - id: platforms
+    question: Which platforms does it work with?
+    answer:
+      - >
+        Connectors for these platforms ship with the plugin: {platforms}.
+        They are a starting point: a Claude-native connector or any other MCP
+        server connects other platforms.
+        [Your platforms in the user guide](platforms_guide)
+  - id: sports
+    question: Which sports does it coach?
+    answer:
+      - >
+        Any sport, any goal: endurance, strength, rehab, longevity or general
+        fitness. It needs no extra settings for your sport. The language model
+        already knows training science and the widely used frameworks.
+  - id: philosophy
+    question: Do I need to choose a training philosophy?
+    answer:
+      - >
+        No. The coach works well without one, and starting without one is a
+        good default. It then picks the approach for each question from
+        general training science. A training philosophy is an optional skill.
+        It is useful when you want one framework, for example polarized 80/20
+        or Norwegian threshold, applied in every plan and every review, so
+        that the advice stays consistent from session to session. The plugin
+        ships a library of templates. With `/coach:skill-builder` you install
+        one or build your own.
+      - "[The skill library](skill_library)"
+      - "[Training philosophies in the user guide](skills_guide)"
+  - id: needs
+    question: What do I need?
+    answer:
+      - >
+        macOS, Linux, or Windows with WSL. Claude Code in a terminal or the
+        Claude desktop app, and an account that can use Claude Code. `uv`,
+        `git` and `python3`. Onboarding checks what each connector needs and
+        helps you install it.
+        [Requirements in the README](requirements)
+  - id: cost
+    question: What does it cost?
+    answer:
+      - >
+        Zato costs nothing. It is open source under the Apache-2.0 license.
+        You pay for Claude Code with your own account.
+  - id: medical
+    question: Is this medical advice?
+    answer:
+      - >
+        No. Zato is a training tool. It is not a medical device and does not
+        replace a doctor, physiotherapist or other health professional. Its
+        output comes from a language model and can be wrong. Get professional
+        advice before you train through pain, injury, illness or a medical
+        condition. You decide what you do with the coach's suggestions.
+  - id: docs
+    question: Where are the docs?
+    answer:
+      - >
+        On GitHub. The [user guide](user_guide) covers the workspace, memory,
+        platforms, skills and commands. [Architecture](architecture) covers
+        the internals, for developers. The white paper is
+        [The Agent-Native Health Stack](white_paper).

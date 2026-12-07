@@ -1,0 +1,330 @@
+/* Your platforms: what is where. A platform is round, a file has corners, the coach is the mark. */
+
+.data__stage {
+  padding-block: clamp(64px, 11vh, 112px);
+  gap: clamp(28px, 5vh, 52px);
+}
+
+.data__note {
+  max-width: 44rem;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--fg-soft);
+}
+
+.data__note a {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* The figure. On a narrow window it runs from top to bottom. */
+
+.flow {
+  display: grid;
+  gap: 6px;
+}
+
+.flow__side {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.flow__names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font: 400 0.75rem/1.2 var(--mono);
+}
+
+.flow__names li {
+  padding: 0.5em 0.95em;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--fg-soft);
+}
+
+.flow__names li[aria-current] {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.flow__names .flow__more {
+  border-style: dashed;
+  letter-spacing: 0.12em;
+}
+
+.flow__box {
+  display: grid;
+  gap: 10px;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--bg-raised);
+}
+
+.flow__label,
+.flow__place,
+.pipe__label,
+.flow__coach {
+  font: 500 0.75rem/1.3 var(--mono);
+  color: var(--fg-soft);
+}
+
+/* The label and its note. The note goes to the next line as a whole. */
+.flow__label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.7em;
+}
+
+.flow__label span {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* The ride: one mark per minute. The coach reads them one after the other. */
+
+.minutes {
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  height: 34px;
+}
+
+.minutes__mark {
+  flex: 1 1 0;
+  height: 42%;
+  border-radius: 1px 1px 0 0;
+  background: var(--warm);
+  opacity: calc(0.28 + 0.72 * clamp(0, calc(var(--state-read, 1) * var(--n) * 1.2 - var(--i)), 1));
+}
+
+.minutes__mark--hard {
+  height: 100%;
+}
+
+.flow__back {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  opacity: clamp(0, calc(var(--state-back, 1) * var(--text-rise)), 1);
+}
+
+.flow__says {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.flow__caption {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.flow__file {
+  opacity: clamp(0, calc(var(--state-keep, 1) * var(--text-rise)), 1);
+  transform: translateY(calc((1 - var(--state-keep, 1)) * 10px));
+}
+
+.flow__file .note__says {
+  font-size: 1.125rem;
+}
+
+/* The coach, between the two places. */
+
+.flow__coach {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--accent);
+}
+
+.flow__mark {
+  width: 52px;
+  height: 52px;
+  fill: var(--accent);
+}
+
+/* A pipe: the lanes between the coach and a place. Each lane has one direction. */
+
+.pipe {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  height: 84px;
+}
+
+.pipe__lane {
+  --q: var(--p, 1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* On a narrow window the two lines of a pipe stand side by side, with the names outside. */
+.pipe__lane--back {
+  flex-direction: row-reverse;
+}
+
+.pipe__label {
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+
+.pipe__line {
+  position: relative;
+  align-self: stretch;
+  width: 11px;
+}
+
+/* The line, and its head at the end the lane runs to. */
+
+.pipe__line::before,
+.pipe__line::after {
+  content: '';
+  position: absolute;
+}
+
+.pipe__line::before {
+  inset: 0 5px;
+  background: var(--fg-soft);
+}
+
+.pipe__line::after {
+  left: 2px;
+  bottom: 0;
+  width: 7px;
+  height: 7px;
+  border: solid var(--fg-soft);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+
+.pipe__lane--back .pipe__line::after {
+  top: 0;
+  bottom: auto;
+  transform: rotate(-135deg);
+}
+
+/* The marks that run along a lane. `--at` is how far a mark has come. At both ends it is not there. */
+
+.pipe__line i {
+  --at: clamp(0, calc(var(--q) * (1 + var(--n) * 0.09) - var(--i) * 0.09), 1);
+  position: absolute;
+  left: 0;
+  top: calc(var(--at) * (100% - 3px));
+  width: 11px;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--accent);
+  opacity: clamp(0, calc(min(var(--at), 1 - var(--at)) * 14), 1);
+}
+
+.pipe__lane--read .pipe__line i {
+  background: var(--warm);
+}
+
+.pipe__lane--back .pipe__line i {
+  top: calc((1 - var(--at)) * (100% - 3px));
+}
+
+@media (min-width: 900px) {
+  /* Three rows: what a side is called, the side itself, and what holds for it. */
+  .flow {
+    grid-template-columns: minmax(0, 4.6fr) minmax(128px, 2.3fr) auto minmax(128px, 2.3fr) minmax(0, 4.2fr);
+    grid-template-rows: auto auto auto;
+    gap: 14px 18px;
+  }
+
+  .flow__side {
+    grid-row: 1 / span 3;
+    grid-template-rows: subgrid;
+    gap: inherit;
+  }
+
+  .flow__side--workspace {
+    grid-column: 5;
+  }
+
+  .flow__names,
+  .flow__place {
+    align-self: end;
+  }
+
+  .flow__coach,
+  .pipe {
+    grid-row: 2;
+    align-self: center;
+  }
+
+  .flow__coach {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .flow__mark {
+    width: 68px;
+    height: 68px;
+  }
+
+  .pipe {
+    display: grid;
+    gap: 26px;
+    height: auto;
+  }
+
+  .pipe__lane,
+  .pipe__lane--back {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+  }
+
+  .pipe__lane--back .pipe__label {
+    order: 1;
+  }
+
+  .pipe__line {
+    align-self: auto;
+    justify-self: stretch;
+    width: auto;
+    height: 11px;
+  }
+
+  .pipe__line::before {
+    inset: 5px 0;
+  }
+
+  .pipe__line::after {
+    left: auto;
+    right: 0;
+    top: 2px;
+    bottom: auto;
+    transform: rotate(-45deg);
+  }
+
+  .pipe__lane--back .pipe__line::after {
+    left: 0;
+    right: auto;
+    top: 2px;
+    transform: rotate(135deg);
+  }
+
+  .pipe__line i {
+    left: calc(var(--at) * (100% - 3px));
+    top: 0;
+    width: 3px;
+    height: 11px;
+  }
+
+  .pipe__lane--back .pipe__line i {
+    left: calc((1 - var(--at)) * (100% - 3px));
+    top: 0;
+  }
+}

@@ -1,0 +1,90 @@
+/* The footer and the plain pages. */
+
+.footer {
+  padding: clamp(32px, 6vh, 56px) var(--gutter);
+  background: var(--bg);
+  color: var(--fg-soft);
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 18px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.footer > * {
+  width: 100%;
+  max-width: var(--page);
+  margin-inline: auto;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.8em;
+  margin-block: -6px;
+  font: 400 0.8125rem/1.6 var(--mono);
+  color: var(--fg);
+}
+
+.footer__links a {
+  display: block;
+  padding-block: 6px;
+}
+
+.footer a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+/* The LinkedIn mark has one colour, under the pointer too. */
+.footer a:not(.footer__profile):hover {
+  color: var(--accent);
+}
+
+/* The copyright line. The LinkedIn mark stays on the line of its name. */
+
+.footer__person {
+  white-space: nowrap;
+}
+
+.footer__profile {
+  display: inline-flex;
+  padding: 8px;
+  margin: -8px -2px;
+  vertical-align: -3px;
+  color: var(--fg);
+}
+
+.plain {
+  min-height: 70svh;
+  max-width: calc(44rem + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: calc(var(--header) + clamp(48px, 10vh, 112px)) var(--gutter) clamp(64px, 12vh, 128px);
+}
+
+/* The title and the text of a page are one part: it has the language of the page. */
+.plain,
+.plain__text {
+  display: grid;
+  align-content: start;
+  gap: clamp(16px, 3vh, 28px);
+}
+
+.plain__title {
+  font-size: clamp(2.25rem, 1rem + 3.6vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.plain__heading {
+  margin-top: clamp(8px, 2vh, 20px);
+  font-size: 1.625rem;
+  line-height: 1.2;
+}
+
+/* A paragraph keeps its line breaks: the lines of an address. */
+.plain__body {
+  font-size: 1.25rem;
+  white-space: pre-line;
+  color: var(--fg-soft);
+}

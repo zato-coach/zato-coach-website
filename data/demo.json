@@ -1,0 +1,2456 @@
+{
+ "source": {
+  "commit": "a3ef07b0b53e274c7843ea4557c64ee3e3e2a47d",
+  "date": "2026-12-07"
+ },
+ "files": [
+  {
+   "id": "current-focus",
+   "path": "context/current-focus.md",
+   "title": "Current Focus",
+   "links": [
+    "2026-autumn-training-plan-rebuild"
+   ],
+   "sections": [
+    "Focus",
+    "Season",
+    "Current Plan"
+   ]
+  },
+  {
+   "id": "instructions",
+   "path": "context/instructions.md",
+   "title": "Personal Instructions",
+   "links": [],
+   "sections": [
+    "Communication Style",
+    "Platform Integration",
+    "Personal Preferences"
+   ]
+  },
+  {
+   "id": "profile",
+   "path": "context/profile.md",
+   "title": "Profile",
+   "links": [
+    "2026-08-achilles-tendinopathy-right",
+    "261006-physio-assessment-achilles"
+   ],
+   "sections": [
+    "Identity",
+    "Disciplines & Platforms",
+    "Goals",
+    "Constraints & Scheduling",
+    "Injuries & Movement Constraints"
+   ]
+  },
+  {
+   "id": "261012-onboarding-profile-setup",
+   "path": "coaching-sessions/2026/261012-onboarding-profile-setup/261012-onboarding-profile-setup.md",
+   "title": "Onboarding: Workspace and Profile Setup",
+   "status": "concluded",
+   "summary": "Onboarding (2026-10-12): workspace, Intervals.icu and profile set up. Filed 3 lab reports and the physio letter as records; opened the bloodwork and Achilles dossiers; installed the rehab and polarized skills.",
+   "links": [
+    "240312-blood-panel-gp",
+    "250520-blood-panel-sports-clinic",
+    "250916-blood-panel-gp-iron-recheck",
+    "261006-physio-assessment-achilles",
+    "medical-bloodwork",
+    "2026-08-achilles-tendinopathy-right"
+   ],
+   "front": "date: 2026-10-12\ntype: onboarding\nstatus: concluded\nsummary: |\n  Onboarding (2026-10-12): workspace, Intervals.icu and profile set up. Filed\n  3 lab reports and the physio letter as records; opened the bloodwork and\n  Achilles dossiers; installed the rehab and polarized skills.\ntags: [onboarding]\nrelated:\n  - \"[[240312-blood-panel-gp]]\"\n  - \"[[250520-blood-panel-sports-clinic]]\"\n  - \"[[250916-blood-panel-gp-iron-recheck]]\"\n  - \"[[261006-physio-assessment-achilles]]\"\n  - \"[[medical-bloodwork]]\"\n  - \"[[2026-08-achilles-tendinopathy-right]]\"",
+   "sections": [
+    "Profile Setup",
+    "Platforms",
+    "Filed from inbox",
+    "Skills",
+    "Next"
+   ]
+  },
+  {
+   "id": "261014-planning-season-70-3",
+   "path": "coaching-sessions/2026/261014-planning-season-70-3/261014-planning-season-70-3.md",
+   "title": "Season Plan: 70.3 in June 2027, Block 1 Rebuild",
+   "status": "concluded",
+   "summary": "Season plan to the 70.3 on 2027-06-13 (four blocks) and the design of Block 1 Rebuild, 2026-10-19 to 2026-12-13, around the physio's Achilles plan.",
+   "links": [
+    "261006-physio-assessment-achilles",
+    "2026-08-achilles-tendinopathy-right",
+    "2026-autumn-training-plan-rebuild"
+   ],
+   "front": "date: 2026-10-14\ntype: planning\nstatus: concluded\nsummary: |\n  Season plan to the 70.3 on 2027-06-13 (four blocks) and the design of\n  Block 1 Rebuild, 2026-10-19 to 2026-12-13, around the physio's Achilles plan.\ntags: [season, block, achilles]\nrelated:\n  - \"[[261006-physio-assessment-achilles]]\"\n  - \"[[2026-08-achilles-tendinopathy-right]]\"\n  - \"[[2026-autumn-training-plan-rebuild]]\"",
+   "sections": [
+    "Context",
+    "Analysis",
+    "Season",
+    "Discussion Notes",
+    "Conclusions",
+    "Actions Taken"
+   ]
+  },
+  {
+   "id": "261116-review-month-rebuild",
+   "path": "coaching-sessions/2026/261116-review-month-rebuild/261116-review-month-rebuild.md",
+   "title": "Month Review: Block 1, Weeks 1-4",
+   "status": "concluded",
+   "summary": "Month review of Block 1 weeks 1-4 (Oct 19 - Nov 15). Achilles morning stiffness 3.7 to 2.7, run step 4 reached, threshold rides have not raised stiffness. Stiffer mornings after run days: open for the physio. Commissioned the weekly-load dashboard and the swim-splitter tool.",
+   "links": [
+    "2026-autumn-training-plan-rebuild",
+    "2026-08-achilles-tendinopathy-right",
+    "weekly-load",
+    "swim-splitter",
+    "symptoms-2026-08",
+    "rehab-2026-autumn"
+   ],
+   "front": "date: 2026-11-16\ntype: review\nstatus: concluded\nsummary: |\n  Month review of Block 1 weeks 1-4 (Oct 19 - Nov 15). Achilles morning\n  stiffness 3.7 to 2.7, run step 4 reached, threshold rides have not raised\n  stiffness. Stiffer mornings after run days: open for the physio.\n  Commissioned the weekly-load dashboard and the swim-splitter tool.\ntags: [month, achilles]\nrelated:\n  - \"[[2026-autumn-training-plan-rebuild]]\"\n  - \"[[2026-08-achilles-tendinopathy-right]]\"\n  - \"[[weekly-load]]\"\n  - \"[[swim-splitter]]\"",
+   "sections": [
+    "Context",
+    "Analysis",
+    "Discussion Notes",
+    "Conclusions",
+    "Actions Taken"
+   ]
+  },
+  {
+   "id": "261119-review-session-bike-threshold",
+   "path": "coaching-sessions/2026/261119-review-session-bike-threshold/261119-review-session-bike-threshold.md",
+   "title": "Session Review: First 2 x 15 min Threshold Ride",
+   "status": "concluded",
+   "summary": "Review of the Wed Nov 18 threshold ride, the first 2 x 15 min (block week 5). Done, load 75. Interval 1 started too hard (241 W), interval 2 faded to 215 W in the last 3 min. The Nov 25 workout is now 2 x 15 min at 230 W, pushed to Intervals.icu.",
+   "links": [
+    "2026-autumn-training-plan-rebuild",
+    "2026-08-achilles-tendinopathy-right",
+    "bike-2026-autumn",
+    "symptoms-2026-08"
+   ],
+   "front": "date: 2026-11-19\ntype: review\nstatus: concluded\nsummary: |\n  Review of the Wed Nov 18 threshold ride, the first 2 x 15 min (block\n  week 5). Done, load 75. Interval 1 started too hard (241 W), interval 2\n  faded to 215 W in the last 3 min. The Nov 25 workout is now 2 x 15 min\n  at 230 W, pushed to Intervals.icu.\ntags: [session, bike, pacing]\nrelated:\n  - \"[[2026-autumn-training-plan-rebuild]]\"\n  - \"[[2026-08-achilles-tendinopathy-right]]\"",
+   "sections": [
+    "Context",
+    "Analysis",
+    "Discussion Notes",
+    "Conclusions",
+    "Actions Taken"
+   ]
+  },
+  {
+   "id": "261126-consultation-bloodwork",
+   "path": "coaching-sessions/2026/261126-consultation-bloodwork/261126-consultation-bloodwork.md",
+   "title": "Consultation: Pre-Season Bloodwork",
+   "status": "concluded",
+   "summary": "Pre-season blood panel of 2026-11-24 filed and read against 2024-2025. Vitamin D low again (18.8 ng/mL), iron and all else in range. GP to decide on D3; Bob asks the GP for an iron check in March 2027.",
+   "links": [
+    "261124-blood-panel-sports-clinic",
+    "250520-blood-panel-sports-clinic",
+    "240312-blood-panel-gp",
+    "250916-blood-panel-gp-iron-recheck",
+    "medical-bloodwork",
+    "blood-markers"
+   ],
+   "front": "date: 2026-11-26\ntype: consultation\nstatus: concluded\nsummary: |\n  Pre-season blood panel of 2026-11-24 filed and read against 2024-2025.\n  Vitamin D low again (18.8 ng/mL), iron and all else in range. GP to decide\n  on D3; Bob asks the GP for an iron check in March 2027.\ntags: [bloodwork, medical]\nrelated:\n  - \"[[261124-blood-panel-sports-clinic]]\"\n  - \"[[250520-blood-panel-sports-clinic]]\"\n  - \"[[240312-blood-panel-gp]]\"\n  - \"[[250916-blood-panel-gp-iron-recheck]]\"\n  - \"[[medical-bloodwork]]\"",
+   "sections": [
+    "Context",
+    "Analysis",
+    "Discussion Notes",
+    "Conclusions",
+    "Actions Taken"
+   ]
+  },
+  {
+   "id": "261202-consultation-achilles-load-study",
+   "path": "coaching-sessions/2026/261202-consultation-achilles-load-study/261202-consultation-achilles-load-study.md",
+   "title": "Consultation: Does Running Show Up in the Achilles Next Morning?",
+   "status": "active",
+   "summary": "Study 2612_achilles-run-load measures the month review's gap over all of Block 1, with an interval and a Saturday contrast: mornings after run days are about 0.9 points stiffer, in tension with the physio's next-morning rule. Open: the run plan until the review.",
+   "links": [
+    "2612_achilles-run-load",
+    "2026-08-achilles-tendinopathy-right",
+    "261006-physio-assessment-achilles",
+    "261116-review-month-rebuild",
+    "2026-autumn-training-plan-rebuild",
+    "symptoms-2026-08",
+    "261014-runs-flat-easy-until-physio-clears"
+   ],
+   "front": "date: 2026-12-02\ntype: consultation\nstatus: active\nsummary: |\n  Study 2612_achilles-run-load measures the month review's gap over all of\n  Block 1, with an interval and a Saturday contrast: mornings after run\n  days are about 0.9 points stiffer, in tension with the physio's\n  next-morning rule. Open: the run plan until the review.\ntags: [achilles, run]\nrelated:\n  - \"[[2612_achilles-run-load]]\"\n  - \"[[2026-08-achilles-tendinopathy-right]]\"\n  - \"[[261006-physio-assessment-achilles]]\"\n  - \"[[261116-review-month-rebuild]]\"",
+   "sections": [
+    "Context",
+    "Discussion Notes",
+    "Analysis",
+    "Options Until the Review (open)"
+   ]
+  },
+  {
+   "id": "261203-consultation-hrv-hard-days",
+   "path": "coaching-sessions/2026/261203-consultation-hrv-hard-days/261203-consultation-hrv-hard-days.md",
+   "title": "Consultation: Do Hard Days Show in HRV the Next Morning?",
+   "status": "concluded",
+   "summary": "Study 2612_hard-days-hrv-rhr over June to December 2026: morning HRV is about 7 ms lower after interval days; long endurance days and resting heart rate show no clear difference. Decision: after one low HRV morning that follows an interval day, the coach keeps the day as planned.",
+   "links": [
+    "2612_hard-days-hrv-rhr",
+    "2026-autumn-training-plan-rebuild",
+    "bike-2026-autumn"
+   ],
+   "front": "date: 2026-12-03\ntype: consultation\nstatus: concluded\nsummary: |\n  Study 2612_hard-days-hrv-rhr over June to December 2026: morning HRV is\n  about 7 ms lower after interval days; long endurance days and resting\n  heart rate show no clear difference. Decision: after one low HRV morning\n  that follows an interval day, the coach keeps the day as planned.\ntags: [hrv, load]\nrelated:\n  - \"[[2612_hard-days-hrv-rhr]]\"\n  - \"[[2026-autumn-training-plan-rebuild]]\"",
+   "sections": [
+    "Context",
+    "Analysis",
+    "Discussion Notes",
+    "Conclusions",
+    "Actions Taken"
+   ]
+  },
+  {
+   "id": "2026-08-achilles-tendinopathy-right",
+   "path": "dossiers/active/2026-08-achilles-tendinopathy-right/2026-08-achilles-tendinopathy-right.md",
+   "status": "active",
+   "summary": "Right Achilles, mid-portion tendinopathy since 2026-08. Physio-led rehab: current rehab phase, usual morning stiffness, weekly traffic light.",
+   "links": [],
+   "front": "date: 2026-10-12\nperiod: 2026-08\ntype: medical\nstatus: active\nsummary: |\n  Right Achilles, mid-portion tendinopathy since 2026-08. Physio-led rehab:\n  current rehab phase, usual morning stiffness, weekly traffic light.\ntags: [achilles, rehab, medical]\nlast_updated: 2026-12-02",
+   "sections": []
+  },
+  {
+   "id": "symptoms-2026-08",
+   "path": "dossiers/active/2026-08-achilles-tendinopathy-right/docs/symptoms-2026-08.md",
+   "title": "Achilles: State and Weekly Light",
+   "summary": "Current state of the right Achilles: rehab phase, usual morning stiffness, and the weekly traffic light since the block started.",
+   "links": [
+    "2026-08-achilles-tendinopathy-right",
+    "261006-physio-assessment-achilles",
+    "run-2026-autumn"
+   ],
+   "front": "summary: |\n  Current state of the right Achilles: rehab phase, usual morning stiffness,\n  and the weekly traffic light since the block started.\nup: \"[[2026-08-achilles-tendinopathy-right]]\"\ndate: 2026-10-12\ntags: [achilles, rehab]\nrelated:\n  - \"[[261006-physio-assessment-achilles]]\"",
+   "sections": [
+    "Weekly Light"
+   ]
+  },
+  {
+   "id": "2026-autumn-training-plan-rebuild",
+   "path": "dossiers/active/2026-autumn-training-plan-rebuild/2026-autumn-training-plan-rebuild.md",
+   "status": "active",
+   "summary": "Block 1 \"Rebuild\", 2026-10-19 to 2026-12-13: Achilles rehab, run back to continuous easy running, swim technique, bike base. One doc per axis.",
+   "links": [],
+   "front": "date: 2026-10-14\nperiod: 2026-autumn\ntype: training-plan\nstatus: active\nsummary: |\n  Block 1 \"Rebuild\", 2026-10-19 to 2026-12-13: Achilles rehab, run back to\n  continuous easy running, swim technique, bike base. One doc per axis.\ntags: [block, achilles]\nlast_updated: 2026-11-19",
+   "sections": []
+  },
+  {
+   "id": "00-framework-2026-autumn",
+   "path": "dossiers/active/2026-autumn-training-plan-rebuild/docs/00-framework-2026-autumn.md",
+   "title": "Block 1 Rebuild: Framework",
+   "summary": "Block 1 objectives, weekly skeleton, progression, deloads and the criteria that close the block.",
+   "links": [
+    "2026-autumn-training-plan-rebuild",
+    "symptoms-2026-08"
+   ],
+   "front": "summary: |\n  Block 1 objectives, weekly skeleton, progression, deloads and the criteria\n  that close the block.\nup: \"[[2026-autumn-training-plan-rebuild]]\"\ndate: 2026-10-14\ntags: [block]",
+   "sections": [
+    "Objectives",
+    "Weekly Skeleton (about 8 h)",
+    "Progression and Deloads",
+    "Block Closes When"
+   ]
+  },
+  {
+   "id": "bike-2026-autumn",
+   "path": "dossiers/active/2026-autumn-training-plan-rebuild/docs/bike-2026-autumn.md",
+   "title": "Bike",
+   "summary": "Bike axis: Saturday long ride easy, Wednesday threshold indoors. FTP 238 W.",
+   "links": [
+    "2026-autumn-training-plan-rebuild",
+    "261116-bike-threshold-no-achilles-effect"
+   ],
+   "front": "summary: |\n  Bike axis: Saturday long ride easy, Wednesday threshold indoors. FTP 238 W.\nup: \"[[2026-autumn-training-plan-rebuild]]\"\ndate: 2026-10-14\ntags: [bike]",
+   "sections": [
+    "Sat: Long Ride",
+    "Wed: Threshold (60 min, indoor, 21:00)",
+    "Notes"
+   ]
+  },
+  {
+   "id": "gym-2026-autumn",
+   "path": "dossiers/active/2026-autumn-training-plan-rebuild/docs/gym-2026-autumn.md",
+   "title": "Gym",
+   "summary": "Gym axis: two short sessions after rehab on Mon and Fri. Hips, trunk and upper body; no jumps and no extra calf work.",
+   "links": [
+    "2026-autumn-training-plan-rebuild"
+   ],
+   "front": "summary: |\n  Gym axis: two short sessions after rehab on Mon and Fri. Hips, trunk and\n  upper body; no jumps and no extra calf work.\nup: \"[[2026-autumn-training-plan-rebuild]]\"\ndate: 2026-10-14\ntags: [gym]",
+   "sections": [
+    "Progression",
+    "Limits for this block"
+   ]
+  },
+  {
+   "id": "rehab-2026-autumn",
+   "path": "dossiers/active/2026-autumn-training-plan-rebuild/docs/rehab-2026-autumn.md",
+   "title": "Rehab",
+   "summary": "Rehab axis: the weekly schedule of the physio's calf program (Mon, Wed, Fri), the load steps per week, and the daily exercises.",
+   "links": [
+    "2026-autumn-training-plan-rebuild",
+    "261006-physio-assessment-achilles",
+    "symptoms-2026-08"
+   ],
+   "front": "summary: |\n  Rehab axis: the weekly schedule of the physio's calf program (Mon, Wed,\n  Fri), the load steps per week, and the daily exercises.\nup: \"[[2026-autumn-training-plan-rebuild]]\"\ndate: 2026-10-14\ntags: [rehab, achilles]\nrelated:\n  - \"[[261006-physio-assessment-achilles]]\"",
+   "sections": [
+    "Mon, Wed, Fri: Heavy Slow Resistance",
+    "Daily"
+   ]
+  },
+  {
+   "id": "run-2026-autumn",
+   "path": "dossiers/active/2026-autumn-training-plan-rebuild/docs/run-2026-autumn.md",
+   "title": "Run",
+   "summary": "Run axis: walk-run steps back to 30 min continuous, flat and easy, three runs per week. Each step is gated by the Achilles traffic light.",
+   "links": [
+    "2026-autumn-training-plan-rebuild",
+    "261006-physio-assessment-achilles",
+    "261014-runs-flat-easy-until-physio-clears",
+    "symptoms-2026-08"
+   ],
+   "front": "summary: |\n  Run axis: walk-run steps back to 30 min continuous, flat and easy, three\n  runs per week. Each step is gated by the Achilles traffic light.\nup: \"[[2026-autumn-training-plan-rebuild]]\"\ndate: 2026-10-14\ntags: [run, achilles]\nrelated:\n  - \"[[261006-physio-assessment-achilles]]\"",
+   "sections": [
+    "Steps"
+   ]
+  },
+  {
+   "id": "swim-2026-autumn",
+   "path": "dossiers/active/2026-autumn-training-plan-rebuild/docs/swim-2026-autumn.md",
+   "title": "Swim",
+   "summary": "Swim axis: two pool sessions per week, technique on Tue, CSS set on Thu. CSS 2:02/100 m from the week 1 test.",
+   "links": [
+    "2026-autumn-training-plan-rebuild",
+    "swim-splitter"
+   ],
+   "front": "summary: |\n  Swim axis: two pool sessions per week, technique on Tue, CSS set on Thu.\n  CSS 2:02/100 m from the week 1 test.\nup: \"[[2026-autumn-training-plan-rebuild]]\"\ndate: 2026-10-14\ntags: [swim]",
+   "sections": [
+    "Tue: Technique (45 min, about 1700 m)",
+    "Thu: CSS Set (45 min, 1700 to 1900 m)",
+    "Notes"
+   ]
+  },
+  {
+   "id": "blood-markers",
+   "path": "dossiers/active/medical-bloodwork/docs/blood-markers.md",
+   "title": "Blood Markers",
+   "summary": "All lab values since 2024 in one table, with the coach's reading per marker group. Iron dipped in spring 2025 and recovered. Vitamin D is below 20 ng/mL from late autumn to spring without D3.",
+   "links": [
+    "medical-bloodwork",
+    "240312-blood-panel-gp",
+    "250520-blood-panel-sports-clinic",
+    "250916-blood-panel-gp-iron-recheck",
+    "261124-blood-panel-sports-clinic"
+   ],
+   "front": "summary: |\n  All lab values since 2024 in one table, with the coach's reading per marker\n  group. Iron dipped in spring 2025 and recovered. Vitamin D is below\n  20 ng/mL from late autumn to spring without D3.\nup: \"[[medical-bloodwork]]\"\ndate: 2026-10-12\ntags: [bloodwork, iron]\nrelated:\n  - \"[[240312-blood-panel-gp]]\"\n  - \"[[250520-blood-panel-sports-clinic]]\"\n  - \"[[250916-blood-panel-gp-iron-recheck]]\"\n  - \"[[261124-blood-panel-sports-clinic]]\"",
+   "sections": [
+    "Reading"
+   ]
+  },
+  {
+   "id": "medical-bloodwork",
+   "path": "dossiers/active/medical-bloodwork/medical-bloodwork.md",
+   "status": "active",
+   "summary": "Longitudinal blood panels since 2024: iron, vitamin D, thyroid, testosterone, inflammation, lipids, glucose, CK. Built from the lab records.",
+   "links": [],
+   "front": "date: 2026-10-12\ntype: medical\nstatus: active\nsummary: |\n  Longitudinal blood panels since 2024: iron, vitamin D, thyroid,\n  testosterone, inflammation, lipids, glucose, CK. Built from the lab records.\ntags: [bloodwork, medical]\nlast_updated: 2026-11-26",
+   "sections": []
+  },
+  {
+   "id": "261014-runs-flat-easy-until-physio-clears",
+   "path": "pins/directives/2026/261014-runs-flat-easy-until-physio-clears.md",
+   "title": "Run flat and easy, pain at most 3/10, until the physio clears hills and speed",
+   "status": "active",
+   "links": [
+    "261014-planning-season-70-3",
+    "261006-physio-assessment-achilles"
+   ],
+   "front": "title: \"Run flat and easy, pain at most 3/10, until the physio clears hills and speed\"\ndate: 2026-10-14\ncategory: directives\nstatus: active\nup: \"[[261014-planning-season-70-3]]\"\ntags: [achilles, run]\nrelated:\n  - \"[[261006-physio-assessment-achilles]]\"",
+   "sections": [],
+   "body": "From the physio's plan, which is stricter than the rehab skill's 5/10. Reopen after the physio review on 2026-12-10."
+  },
+  {
+   "id": "261126-blood-draw-after-48h-easy",
+   "path": "pins/directives/2026/261126-blood-draw-after-48h-easy.md",
+   "title": "Book blood draws after 48 h without long or hard endurance sessions",
+   "status": "active",
+   "links": [
+    "261126-consultation-bloodwork",
+    "250520-blood-panel-sports-clinic"
+   ],
+   "front": "title: \"Book blood draws after 48 h without long or hard endurance sessions\"\ndate: 2026-11-26\ncategory: directives\nstatus: active\nup: \"[[261126-consultation-bloodwork]]\"\ntags: [bloodwork]\nrelated:\n  - \"[[250520-blood-panel-sports-clinic]]\"",
+   "sections": [],
+   "body": "A draw the morning after a hard hill session gave CK 486 in May 2025 and can raise ferritin and hs-CRP. Draws after 48 h without long or hard endurance sessions keep panels comparable."
+  },
+  {
+   "id": "261116-bike-threshold-no-achilles-effect",
+   "path": "pins/learnings/2026/261116-bike-threshold-no-achilles-effect.md",
+   "title": "Threshold bike work has not raised next-morning Achilles stiffness in weeks 1-4",
+   "status": "active",
+   "links": [
+    "261116-review-month-rebuild",
+    "261014-bike-threshold-achilles"
+   ],
+   "front": "title: \"Threshold bike work has not raised next-morning Achilles stiffness in weeks 1-4\"\ndate: 2026-11-16\ncategory: learnings\nstatus: active\nup: \"[[261116-review-month-rebuild]]\"\ntags: [achilles, bike]\nrelated:\n  - \"[[261014-bike-threshold-achilles]]\"",
+   "sections": [],
+   "body": "Weeks 1-4 of Block 1: mornings after the Wednesday threshold ride 2.7/10 (n=3), mornings after the other days without a run 2.7/10 (n=13)."
+  },
+  {
+   "id": "261126-vitamin-d-low-without-d3",
+   "path": "pins/learnings/2026/261126-vitamin-d-low-without-d3.md",
+   "title": "Vitamin D is below 20 ng/mL from late autumn to spring without D3",
+   "status": "active",
+   "links": [
+    "261126-consultation-bloodwork"
+   ],
+   "front": "title: \"Vitamin D is below 20 ng/mL from late autumn to spring without D3\"\ndate: 2026-11-26\ncategory: learnings\nstatus: active\nup: \"[[261126-consultation-bloodwork]]\"\ntags: [bloodwork]",
+   "sections": [],
+   "body": "16.4 ng/mL in March 2024 and 18.8 in November 2026, both without D3. In range in May and September 2025 (28.8 and 35.2). Dose is a GP decision."
+  },
+  {
+   "id": "261203-hrv-lower-after-interval-days",
+   "path": "pins/learnings/2026/261203-hrv-lower-after-interval-days.md",
+   "title": "Morning HRV is 7 ms lower after interval days; long endurance days and RHR show no clear difference",
+   "status": "active",
+   "links": [
+    "261203-consultation-hrv-hard-days",
+    "2612_hard-days-hrv-rhr"
+   ],
+   "front": "title: \"Morning HRV is 7 ms lower after interval days; long endurance days and RHR show no clear difference\"\ndate: 2026-12-03\ncategory: learnings\nstatus: active\nup: \"[[261203-consultation-hrv-hard-days]]\"\ntags: [hrv, load]\nrelated:\n  - \"[[2612_hard-days-hrv-rhr]]\"",
+   "sections": [],
+   "body": "June to December 2026: 51.9 ms after interval days (n=33), 59.0 ms after rest or easy days (n=109), difference 95 % CI -9.9 to -4.1 ms. Long endurance days -1.1 ms and resting heart rate within 0.3 bpm; the 95 % CIs of these three differences include zero."
+  },
+  {
+   "id": "261014-bike-threshold-achilles",
+   "path": "pins/open-questions/2026/261014-bike-threshold-achilles.md",
+   "title": "Does threshold bike work raise next-morning Achilles stiffness?",
+   "status": "promoted",
+   "links": [
+    "261014-planning-season-70-3",
+    "261116-review-month-rebuild",
+    "261116-bike-threshold-no-achilles-effect"
+   ],
+   "front": "title: \"Does threshold bike work raise next-morning Achilles stiffness?\"\ndate: 2026-10-14\ncategory: open-questions\nstatus: promoted\nup: \"[[261014-planning-season-70-3]]\"\ntags: [achilles, bike]\nrelated:\n  - \"[[261116-review-month-rebuild]]\"\n  - \"[[261116-bike-threshold-no-achilles-effect]]\"",
+   "sections": [],
+   "body": "Wednesday threshold ride stays in Block 1. Compare Thursday morning stiffness with the mornings after other days without a run in the month review.\n- 2026-11-16 promoted ([[261116-review-month-rebuild]]): no rise after threshold rides in weeks 1-4; now a learning."
+  },
+  {
+   "id": "261119-hr-drift-threshold-even-start",
+   "path": "pins/open-questions/2026/261119-hr-drift-threshold-even-start.md",
+   "title": "Does heart rate still drift at threshold when the start is even?",
+   "status": "active",
+   "links": [
+    "261119-review-session-bike-threshold"
+   ],
+   "front": "title: \"Does heart rate still drift at threshold when the start is even?\"\ndate: 2026-11-19\ncategory: open-questions\nstatus: active\nup: \"[[261119-review-session-bike-threshold]]\"\ntags: [bike, pacing]",
+   "sections": [],
+   "body": "Nov 18, first 2 x 15 min: interval 2 ran 6 bpm higher (166 vs 160) at 12 W less (229 vs 241 W), after a start at 248 W. Watch the heart rate of both intervals on the next threshold rides, which start at 230 W."
+  },
+  {
+   "id": "261126-ferritin-through-run-build",
+   "path": "pins/open-questions/2026/261126-ferritin-through-run-build.md",
+   "title": "Does ferritin stay above 30 µg/L (lab lower limit) through the spring run build?",
+   "status": "parked",
+   "links": [
+    "261126-consultation-bloodwork"
+   ],
+   "front": "title: \"Does ferritin stay above 30 µg/L (lab lower limit) through the spring run build?\"\ndate: 2026-11-26\ncategory: open-questions\nstatus: parked\nup: \"[[261126-consultation-bloodwork]]\"\ntags: [bloodwork, iron]",
+   "sections": [],
+   "body": "Ferritin fell to 19 in the 2025 spring run build. 52 now.\n- 2026-11-26 parked ([[261126-consultation-bloodwork]]): nothing to watch until the March 2027 iron check; re-wake then."
+  },
+  {
+   "id": "240312-blood-panel-gp",
+   "path": "records/2024/240312-blood-panel-gp.md",
+   "title": "Laboratory Report: Check-up",
+   "summary": "GP check-up, fasting blood sample. Vitamin D low (16.4 ng/mL), total and LDL cholesterol slightly high, all other results in range.",
+   "links": [],
+   "front": "date: 2024-03-12\nsource: Hausarztpraxis Wendhoff (Dr. Imke Wendhoff); lab report PDF from the practice\nsummary: |\n  GP check-up, fasting blood sample. Vitamin D low (16.4 ng/mL), total and LDL\n  cholesterol slightly high, all other results in range.\ntags: [bloodwork, medical]",
+   "sections": [],
+   "originals": [
+    "240312-blood-panel-gp.pdf"
+   ]
+  },
+  {
+   "id": "250520-blood-panel-sports-clinic",
+   "path": "records/2025/250520-blood-panel-sports-clinic.md",
+   "title": "Laboratory Report: Fatigue Screen",
+   "summary": "Fatigue screen. Ferritin 19 µg/L and transferrin saturation 14 % low: iron deficiency without anaemia. Oral iron for 3 months. CK raised.",
+   "links": [],
+   "front": "date: 2025-05-20\nsource: Sportmedizin Haldermann (Dr. Tobias Haldermann); lab report PDF from the clinic\nsummary: |\n  Fatigue screen. Ferritin 19 µg/L and transferrin saturation 14 % low:\n  iron deficiency without anaemia. Oral iron for 3 months. CK raised.\ntags: [bloodwork, medical, iron]",
+   "sections": [],
+   "originals": [
+    "250520-blood-panel-sports-clinic.pdf"
+   ]
+  },
+  {
+   "id": "250916-blood-panel-gp-iron-recheck",
+   "path": "records/2025/250916-blood-panel-gp-iron-recheck.md",
+   "title": "Laboratory Report: Iron Recheck",
+   "summary": "Iron recheck after 3 months of oral iron. Ferritin 46 µg/L, transferrin saturation and Hb in range. Iron stopped.",
+   "links": [
+    "250520-blood-panel-sports-clinic"
+   ],
+   "front": "date: 2025-09-16\nsource: Hausarztpraxis Wendhoff (Dr. Imke Wendhoff); lab report PDF from the practice\nsummary: |\n  Iron recheck after 3 months of oral iron. Ferritin 46 µg/L, transferrin\n  saturation and Hb in range. Iron stopped.\ntags: [bloodwork, medical, iron]\nrelated:\n  - \"[[250520-blood-panel-sports-clinic]]\"",
+   "sections": [],
+   "originals": [
+    "250916-blood-panel-gp-iron-recheck.pdf"
+   ]
+  },
+  {
+   "id": "261006-physio-assessment-achilles",
+   "path": "records/2026/261006-physio-assessment-achilles.md",
+   "title": "Physiotherapy Assessment: Right Achilles",
+   "summary": "Initial assessment, right Achilles: mid-portion tendinopathy, VISA-A 54/100. Isometrics, then heavy slow calf strength; flat walk-run with pain at most 3/10; no hills or speed until the review on 2026-12-10.",
+   "links": [],
+   "front": "date: 2026-10-06\nsource: Physiotherapie Tessendorf (Mareike Tessendorf, physiotherapist); assessment letter PDF\nsummary: |\n  Initial assessment, right Achilles: mid-portion tendinopathy, VISA-A 54/100.\n  Isometrics, then heavy slow calf strength; flat walk-run with pain at most\n  3/10; no hills or speed until the review on 2026-12-10.\ntags: [achilles, rehab, medical]",
+   "sections": [],
+   "originals": [
+    "261006-physio-assessment-achilles.pdf"
+   ]
+  },
+  {
+   "id": "261124-blood-panel-sports-clinic",
+   "path": "records/2026/261124-blood-panel-sports-clinic.md",
+   "title": "Laboratory Report: Pre-Season Panel",
+   "summary": "Pre-season panel, fasting. Vitamin D low (18.8 ng/mL). Iron, thyroid, testosterone, lipids, HbA1c, hs-CRP and CK in range.",
+   "links": [],
+   "front": "date: 2026-11-24\nsource: Sportmedizin Haldermann (Dr. Tobias Haldermann); lab report PDF from the clinic\nsummary: |\n  Pre-season panel, fasting. Vitamin D low (18.8 ng/mL). Iron, thyroid,\n  testosterone, lipids, HbA1c, hs-CRP and CK in range.\ntags: [bloodwork, medical]",
+   "sections": [],
+   "originals": [
+    "261124-blood-panel-sports-clinic.pdf"
+   ]
+  },
+  {
+   "id": "2612_achilles-run-load",
+   "path": "studies/2612_achilles-run-load/2612_achilles-run-load.md",
+   "title": "2612_achilles-run-load",
+   "status": "active",
+   "summary": "Mornings after run days are about 0.9 points stiffer than after other days (95 % CI +0.4 to +1.4, n=44 days), in tension with the physio's next-morning rule. Against Saturdays (no run, no rehab) about +0.5 (n=6).",
+   "links": [
+    "261006-physio-assessment-achilles",
+    "2612_achilles-run-load_run_261202-071500"
+   ],
+   "front": "date: 2026-12-02\ntype: study\nstatus: active\nsummary: |\n  Mornings after run days are about 0.9 points stiffer than after other days\n  (95 % CI +0.4 to +1.4, n=44 days), in tension with the physio's\n  next-morning rule. Against Saturdays (no run, no rehab) about +0.5 (n=6).\ntags: [achilles, run]\nrelated:\n  - \"[[261006-physio-assessment-achilles]]\"\nlast_updated: 2026-12-02",
+   "sections": [
+    "Question",
+    "Hypothesis",
+    "Design",
+    "Standing Conclusion",
+    "Runs"
+   ]
+  },
+  {
+   "id": "2612_achilles-run-load_run_261202-071500",
+   "path": "studies/2612_achilles-run-load/runs/run_261202-071500/2612_achilles-run-load_run_261202-071500.md",
+   "title": "Achilles Run Load: run 261202-071500",
+   "links": [
+    "261202-consultation-achilles-load-study"
+   ],
+   "sections": [
+    "Changes",
+    "Commands",
+    "Results",
+    "Interpretation"
+   ]
+  },
+  {
+   "id": "2612_hard-days-hrv-rhr",
+   "path": "studies/2612_hard-days-hrv-rhr/2612_hard-days-hrv-rhr.md",
+   "title": "2612_hard-days-hrv-rhr",
+   "status": "active",
+   "summary": "Morning HRV is about 7 ms lower after interval days than after rest or easy days (95 % CI -9.9 to -4.1, n=33 and 109, June to December 2026). Long endurance days show no clear difference, and resting heart rate shows no clear difference for either day type.",
+   "links": [
+    "2026-autumn-training-plan-rebuild",
+    "2612_hard-days-hrv-rhr_run_261203-075000"
+   ],
+   "front": "date: 2026-12-03\ntype: study\nstatus: active\nsummary: |\n  Morning HRV is about 7 ms lower after interval days than after rest or\n  easy days (95 % CI -9.9 to -4.1, n=33 and 109, June to December 2026).\n  Long endurance days show no clear difference, and resting heart rate\n  shows no clear difference for either day type.\ntags: [hrv, load]\nrelated:\n  - \"[[2026-autumn-training-plan-rebuild]]\"\nlast_updated: 2026-12-03",
+   "sections": [
+    "Question",
+    "Hypothesis",
+    "Design",
+    "Standing Conclusion",
+    "Runs"
+   ]
+  },
+  {
+   "id": "2612_hard-days-hrv-rhr_run_261203-075000",
+   "path": "studies/2612_hard-days-hrv-rhr/runs/run_261203-075000/2612_hard-days-hrv-rhr_run_261203-075000.md",
+   "title": "Hard Days, HRV and Resting HR: run 261203-075000",
+   "links": [
+    "261203-consultation-hrv-hard-days"
+   ],
+   "sections": [
+    "Changes",
+    "Commands",
+    "Results",
+    "Interpretation"
+   ]
+  },
+  {
+   "id": "0_Home",
+   "path": "dashboards/obsidian/0_Home.md",
+   "title": "Coaching Home",
+   "links": [
+    "obsidian",
+    "1_Coaching Log",
+    "2_Shelf",
+    "3_By Tag",
+    "4_Housekeeping",
+    "5_Pinboard"
+   ],
+   "sections": [
+    "Recent sessions",
+    "Pinboard",
+    "Active dossiers"
+   ]
+  },
+  {
+   "id": "1_Coaching Log",
+   "path": "dashboards/obsidian/1_Coaching Log.md",
+   "title": "Coaching Log",
+   "links": [
+    "0_Home"
+   ],
+   "sections": [
+    "Full log"
+   ]
+  },
+  {
+   "id": "2_Shelf",
+   "path": "dashboards/obsidian/2_Shelf.md",
+   "title": "Shelf",
+   "links": [
+    "0_Home"
+   ],
+   "sections": [
+    "Dossiers",
+    "Studies",
+    "Dashboards",
+    "Toolbox",
+    "Records"
+   ]
+  },
+  {
+   "id": "3_By Tag",
+   "path": "dashboards/obsidian/3_By Tag.md",
+   "title": "Docs by Tag",
+   "links": [
+    "0_Home"
+   ],
+   "sections": [
+    "Browse one tag"
+   ]
+  },
+  {
+   "id": "4_Housekeeping",
+   "path": "dashboards/obsidian/4_Housekeeping.md",
+   "title": "Housekeeping",
+   "links": [
+    "0_Home"
+   ],
+   "sections": [
+    "Aging active pins (older than 8 weeks)",
+    "Parked (dormant, deliberately quiet)",
+    "Drafts that never concluded"
+   ]
+  },
+  {
+   "id": "5_Pinboard",
+   "path": "dashboards/obsidian/5_Pinboard.md",
+   "title": "Pinboard",
+   "links": [
+    "0_Home"
+   ],
+   "sections": [
+    "Open questions (active)",
+    "Directives (active)",
+    "Learnings (active)",
+    "Parked (dormant, deliberately quiet)",
+    "Recently closed"
+   ]
+  },
+  {
+   "id": "obsidian",
+   "path": "dashboards/obsidian/obsidian.md",
+   "title": "Obsidian Dashboards",
+   "status": "active",
+   "summary": "Scaffolded Dataview views over the coaching corpus — live, read-only mirror of the query CLI, rendered in Obsidian.",
+   "links": [
+    "0_Home",
+    "1_Coaching Log",
+    "2_Shelf",
+    "3_By Tag",
+    "4_Housekeeping",
+    "5_Pinboard"
+   ],
+   "front": "type: dataview\nstatus: active\nsummary: |\n  Scaffolded Dataview views over the coaching corpus — live, read-only\n  mirror of the query CLI, rendered in Obsidian.\nlast_updated: 2026-10-12",
+   "sections": [
+    "One-time setup",
+    "Bare links stay unambiguous",
+    "Rendering: strict line breaks",
+    "The views",
+    "Recommended: vault ignore filters",
+    "The rules (two)"
+   ]
+  },
+  {
+   "id": "load-chart",
+   "path": "dashboards/weekly-load/views/load-chart.md",
+   "links": [],
+   "sections": []
+  },
+  {
+   "id": "weekly-load",
+   "path": "dashboards/weekly-load/weekly-load.md",
+   "title": "weekly-load",
+   "status": "active",
+   "summary": "Weekly Intervals.icu training load per discipline (swim, bike, run, strength), last 12 full weeks, stacked bars. Use it to see the run share come back and to check total load per week.",
+   "links": [
+    "261116-review-month-rebuild",
+    "load-chart"
+   ],
+   "front": "date: 2026-11-16\ntype: dashboard\nstatus: active\nsummary: |\n  Weekly Intervals.icu training load per discipline (swim, bike, run,\n  strength), last 12 full weeks, stacked bars. Use it to see the run share\n  come back and to check total load per week.\ntags: [load]\nlast_updated: 2026-11-16",
+   "sections": [
+    "Open",
+    "Refresh",
+    "Data",
+    "Tests"
+   ]
+  },
+  {
+   "id": "swim-splitter",
+   "path": "toolbox/swim-splitter/swim-splitter.md",
+   "title": "swim-splitter",
+   "status": "active",
+   "summary": "Splits a pool swim into its swim segments with distance, time and pace per 100 m. Use it to check CSS sets and test swims.",
+   "links": [
+    "261116-review-month-rebuild"
+   ],
+   "front": "date: 2026-11-16\ntype: tool\nstatus: active\nsummary: |\n  Splits a pool swim into its swim segments with distance, time and pace per\n  100 m. Use it to check CSS sets and test swims.\ntags: [swim]\nlast_updated: 2026-11-16",
+   "sections": [
+    "Usage",
+    "Tests",
+    "Provenance"
+   ]
+  }
+ ],
+ "inbox": 0,
+ "season": {
+  "from": "2026-10-19",
+  "race": {
+   "name": "Ironman 70.3",
+   "day": "2027-06-13"
+  },
+  "block": {
+   "name": "rebuild",
+   "from": "2026-10-19",
+   "to": "2026-12-13"
+  }
+ },
+ "review": {
+  "id": "261119-review-session-bike-threshold",
+  "date": "2026-11-19",
+  "rideDay": "Wed Nov 18",
+  "minutes": 60,
+  "load": 75,
+  "plan": {
+   "warmUp": 10,
+   "repeats": 2,
+   "minutes": 15,
+   "rest": 5,
+   "low": 225,
+   "high": 238
+  },
+  "intervals": [
+   {
+    "power": 241,
+    "heartRate": 160
+   },
+   {
+    "power": 229,
+    "heartRate": 166
+   }
+  ],
+  "nextStart": 230,
+  "next": {
+   "day": "Nov 25",
+   "week": 6,
+   "workout": "2 x 15 min at 230 W"
+  },
+  "discussion": [
+   {
+    "speaker": "User",
+    "text": "How did the first 2 x 15 go? The end of the second one felt like a grind."
+   },
+   {
+    "speaker": "Coach",
+    "text": "You paid in interval 2 for the first 5 min of interval 1. Next Wednesday, start each interval at 230 W and hold it. I propose to change the Nov 25 workout in Intervals.icu from 2 x 15 min at 225 to 238 W to 2 x 15 min at 230 W: one target instead of a range, so the start stays even. OK?"
+   },
+   {
+    "speaker": "User",
+    "text": "OK, change it. 230 W from the start."
+   },
+   {
+    "speaker": "Coach",
+    "text": "Done. The Nov 25 workout in Intervals.icu is now 2 x 15 min at 230 W, 5 min easy between."
+   }
+  ],
+  "actions": [
+   "Nov 25 workout changed to 2 x 15 min at 230 W and pushed to Intervals.icu.",
+   "[[bike-2026-autumn]]: week 6 set to 2 x 15 min at 230 W; week 7 starts each interval at 230 W."
+  ]
+ },
+ "monthReview": {
+  "date": "2026-11-16",
+  "pushed": {
+   "firstWeek": 5,
+   "lastWeek": 8,
+   "platform": "Intervals.icu"
+  }
+ },
+ "study": {
+  "id": "2612_hard-days-hrv-rhr",
+  "prompt": "Do my hard days show in my HRV and resting heart rate the next morning? Compare interval days, long endurance days and easy days, with my Intervals.icu data since June.",
+  "reference": "easy",
+  "metrics": [
+   {
+    "id": "hrv_next_am_ms",
+    "groups": [
+     {
+      "id": "easy",
+      "days": 109,
+      "mean": {
+       "value": 58.97,
+       "low": 57.81,
+       "high": 60.16
+      }
+     },
+     {
+      "id": "endurance",
+      "days": 36,
+      "mean": {
+       "value": 57.83,
+       "low": 55.5,
+       "high": 60.19
+      },
+      "difference": {
+       "value": -1.14,
+       "low": -3.79,
+       "high": 1.53
+      }
+     },
+     {
+      "id": "interval",
+      "days": 33,
+      "mean": {
+       "value": 51.94,
+       "low": 49.3,
+       "high": 54.67
+      },
+      "difference": {
+       "value": -7.03,
+       "low": -9.88,
+       "high": -4.12
+      }
+     }
+    ]
+   },
+   {
+    "id": "rhr_next_am_bpm",
+    "groups": [
+     {
+      "id": "easy",
+      "days": 109,
+      "mean": {
+       "value": 46.99,
+       "low": 46.62,
+       "high": 47.39
+      }
+     },
+     {
+      "id": "endurance",
+      "days": 36,
+      "mean": {
+       "value": 47.14,
+       "low": 46.5,
+       "high": 47.81
+      },
+      "difference": {
+       "value": 0.15,
+       "low": -0.59,
+       "high": 0.91
+      }
+     },
+     {
+      "id": "interval",
+      "days": 33,
+      "mean": {
+       "value": 47.27,
+       "low": 46.7,
+       "high": 47.85
+      },
+      "difference": {
+       "value": 0.28,
+       "low": -0.4,
+       "high": 1.02
+      }
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2026-06-01",
+    "group": "easy",
+    "values": [
+     68,
+     47
+    ]
+   },
+   {
+    "date": "2026-06-02",
+    "group": "interval",
+    "values": [
+     64,
+     48
+    ]
+   },
+   {
+    "date": "2026-06-03",
+    "group": "interval",
+    "values": [
+     60,
+     46
+    ]
+   },
+   {
+    "date": "2026-06-04",
+    "group": "easy",
+    "values": [
+     62,
+     45
+    ]
+   },
+   {
+    "date": "2026-06-05",
+    "group": "easy",
+    "values": [
+     61,
+     48
+    ]
+   },
+   {
+    "date": "2026-06-06",
+    "group": "endurance",
+    "values": [
+     65,
+     49
+    ]
+   },
+   {
+    "date": "2026-06-07",
+    "group": "endurance",
+    "values": [
+     61,
+     47
+    ]
+   },
+   {
+    "date": "2026-06-08",
+    "group": "easy",
+    "values": [
+     58,
+     46
+    ]
+   },
+   {
+    "date": "2026-06-09",
+    "group": "interval",
+    "values": [
+     63,
+     47
+    ]
+   },
+   {
+    "date": "2026-06-10",
+    "group": "interval",
+    "values": [
+     64,
+     45
+    ]
+   },
+   {
+    "date": "2026-06-12",
+    "group": "easy",
+    "values": [
+     67,
+     45
+    ]
+   },
+   {
+    "date": "2026-06-13",
+    "group": "endurance",
+    "values": [
+     55,
+     45
+    ]
+   },
+   {
+    "date": "2026-06-14",
+    "group": "endurance",
+    "values": [
+     60,
+     50
+    ]
+   },
+   {
+    "date": "2026-06-15",
+    "group": "easy",
+    "values": [
+     65,
+     51
+    ]
+   },
+   {
+    "date": "2026-06-17",
+    "group": "interval",
+    "values": [
+     62,
+     50
+    ]
+   },
+   {
+    "date": "2026-06-18",
+    "group": "easy",
+    "values": [
+     60,
+     46
+    ]
+   },
+   {
+    "date": "2026-06-19",
+    "group": "easy",
+    "values": [
+     40,
+     44
+    ]
+   },
+   {
+    "date": "2026-06-20",
+    "group": "endurance",
+    "values": [
+     40,
+     44
+    ]
+   },
+   {
+    "date": "2026-06-21",
+    "group": "endurance",
+    "values": [
+     45,
+     48
+    ]
+   },
+   {
+    "date": "2026-06-22",
+    "group": "easy",
+    "values": [
+     61,
+     47
+    ]
+   },
+   {
+    "date": "2026-06-23",
+    "group": "easy",
+    "values": [
+     62,
+     46
+    ]
+   },
+   {
+    "date": "2026-06-24",
+    "group": "interval",
+    "values": [
+     52,
+     47
+    ]
+   },
+   {
+    "date": "2026-06-25",
+    "group": "easy",
+    "values": [
+     60,
+     49
+    ]
+   },
+   {
+    "date": "2026-06-26",
+    "group": "easy",
+    "values": [
+     53,
+     48
+    ]
+   },
+   {
+    "date": "2026-06-27",
+    "group": "endurance",
+    "values": [
+     68,
+     48
+    ]
+   },
+   {
+    "date": "2026-06-28",
+    "group": "easy",
+    "values": [
+     69,
+     47
+    ]
+   },
+   {
+    "date": "2026-06-29",
+    "group": "easy",
+    "values": [
+     58,
+     47
+    ]
+   },
+   {
+    "date": "2026-06-30",
+    "group": "interval",
+    "values": [
+     51,
+     46
+    ]
+   },
+   {
+    "date": "2026-07-01",
+    "group": "interval",
+    "values": [
+     56,
+     49
+    ]
+   },
+   {
+    "date": "2026-07-02",
+    "group": "easy",
+    "values": [
+     52,
+     48
+    ]
+   },
+   {
+    "date": "2026-07-03",
+    "group": "easy",
+    "values": [
+     40,
+     48
+    ]
+   },
+   {
+    "date": "2026-07-04",
+    "group": "endurance",
+    "values": [
+     45,
+     46
+    ]
+   },
+   {
+    "date": "2026-07-05",
+    "group": "endurance",
+    "values": [
+     52,
+     47
+    ]
+   },
+   {
+    "date": "2026-07-06",
+    "group": "easy",
+    "values": [
+     56,
+     48
+    ]
+   },
+   {
+    "date": "2026-07-07",
+    "group": "interval",
+    "values": [
+     42,
+     48
+    ]
+   },
+   {
+    "date": "2026-07-08",
+    "group": "interval",
+    "values": [
+     41,
+     48
+    ]
+   },
+   {
+    "date": "2026-07-09",
+    "group": "easy",
+    "values": [
+     47,
+     48
+    ]
+   },
+   {
+    "date": "2026-07-10",
+    "group": "easy",
+    "values": [
+     52,
+     51
+    ]
+   },
+   {
+    "date": "2026-07-11",
+    "group": "endurance",
+    "values": [
+     59,
+     53
+    ]
+   },
+   {
+    "date": "2026-07-12",
+    "group": "endurance",
+    "values": [
+     61,
+     49
+    ]
+   },
+   {
+    "date": "2026-07-13",
+    "group": "easy",
+    "values": [
+     58,
+     50
+    ]
+   },
+   {
+    "date": "2026-07-14",
+    "group": "interval",
+    "values": [
+     59,
+     49
+    ]
+   },
+   {
+    "date": "2026-07-15",
+    "group": "interval",
+    "values": [
+     59,
+     45
+    ]
+   },
+   {
+    "date": "2026-07-16",
+    "group": "easy",
+    "values": [
+     53,
+     47
+    ]
+   },
+   {
+    "date": "2026-07-17",
+    "group": "easy",
+    "values": [
+     58,
+     47
+    ]
+   },
+   {
+    "date": "2026-07-18",
+    "group": "endurance",
+    "values": [
+     60,
+     47
+    ]
+   },
+   {
+    "date": "2026-07-19",
+    "group": "endurance",
+    "values": [
+     60,
+     48
+    ]
+   },
+   {
+    "date": "2026-07-20",
+    "group": "easy",
+    "values": [
+     55,
+     48
+    ]
+   },
+   {
+    "date": "2026-07-21",
+    "group": "easy",
+    "values": [
+     59,
+     47
+    ]
+   },
+   {
+    "date": "2026-07-22",
+    "group": "interval",
+    "values": [
+     56,
+     48
+    ]
+   },
+   {
+    "date": "2026-07-23",
+    "group": "easy",
+    "values": [
+     55,
+     51
+    ]
+   },
+   {
+    "date": "2026-07-24",
+    "group": "easy",
+    "values": [
+     60,
+     49
+    ]
+   },
+   {
+    "date": "2026-07-25",
+    "group": "endurance",
+    "values": [
+     53,
+     49
+    ]
+   },
+   {
+    "date": "2026-07-26",
+    "group": "easy",
+    "values": [
+     73,
+     47
+    ]
+   },
+   {
+    "date": "2026-07-27",
+    "group": "easy",
+    "values": [
+     63,
+     46
+    ]
+   },
+   {
+    "date": "2026-07-28",
+    "group": "interval",
+    "values": [
+     46,
+     47
+    ]
+   },
+   {
+    "date": "2026-07-29",
+    "group": "interval",
+    "values": [
+     42,
+     49
+    ]
+   },
+   {
+    "date": "2026-07-30",
+    "group": "easy",
+    "values": [
+     56,
+     47
+    ]
+   },
+   {
+    "date": "2026-07-31",
+    "group": "easy",
+    "values": [
+     56,
+     49
+    ]
+   },
+   {
+    "date": "2026-08-01",
+    "group": "easy",
+    "values": [
+     54,
+     49
+    ]
+   },
+   {
+    "date": "2026-08-02",
+    "group": "easy",
+    "values": [
+     54,
+     48
+    ]
+   },
+   {
+    "date": "2026-08-03",
+    "group": "easy",
+    "values": [
+     47,
+     48
+    ]
+   },
+   {
+    "date": "2026-08-04",
+    "group": "interval",
+    "values": [
+     45,
+     45
+    ]
+   },
+   {
+    "date": "2026-08-05",
+    "group": "interval",
+    "values": [
+     45,
+     47
+    ]
+   },
+   {
+    "date": "2026-08-06",
+    "group": "easy",
+    "values": [
+     58,
+     48
+    ]
+   },
+   {
+    "date": "2026-08-07",
+    "group": "easy",
+    "values": [
+     58,
+     47
+    ]
+   },
+   {
+    "date": "2026-08-08",
+    "group": "endurance",
+    "values": [
+     53,
+     46
+    ]
+   },
+   {
+    "date": "2026-08-09",
+    "group": "endurance",
+    "values": [
+     53,
+     48
+    ]
+   },
+   {
+    "date": "2026-08-10",
+    "group": "easy",
+    "values": [
+     56,
+     51
+    ]
+   },
+   {
+    "date": "2026-08-11",
+    "group": "interval",
+    "values": [
+     45,
+     52
+    ]
+   },
+   {
+    "date": "2026-08-12",
+    "group": "easy",
+    "values": [
+     54,
+     51
+    ]
+   },
+   {
+    "date": "2026-08-13",
+    "group": "easy",
+    "values": [
+     55,
+     50
+    ]
+   },
+   {
+    "date": "2026-08-14",
+    "group": "easy",
+    "values": [
+     55,
+     49
+    ]
+   },
+   {
+    "date": "2026-08-15",
+    "group": "endurance",
+    "values": [
+     57,
+     46
+    ]
+   },
+   {
+    "date": "2026-08-16",
+    "group": "endurance",
+    "values": [
+     61,
+     47
+    ]
+   },
+   {
+    "date": "2026-08-17",
+    "group": "easy",
+    "values": [
+     59,
+     47
+    ]
+   },
+   {
+    "date": "2026-08-19",
+    "group": "interval",
+    "values": [
+     41,
+     49
+    ]
+   },
+   {
+    "date": "2026-08-20",
+    "group": "easy",
+    "values": [
+     54,
+     48
+    ]
+   },
+   {
+    "date": "2026-08-21",
+    "group": "easy",
+    "values": [
+     58,
+     50
+    ]
+   },
+   {
+    "date": "2026-08-23",
+    "group": "easy",
+    "values": [
+     60,
+     52
+    ]
+   },
+   {
+    "date": "2026-08-24",
+    "group": "easy",
+    "values": [
+     66,
+     48
+    ]
+   },
+   {
+    "date": "2026-08-25",
+    "group": "interval",
+    "values": [
+     46,
+     50
+    ]
+   },
+   {
+    "date": "2026-08-26",
+    "group": "interval",
+    "values": [
+     38,
+     48
+    ]
+   },
+   {
+    "date": "2026-08-27",
+    "group": "easy",
+    "values": [
+     61,
+     49
+    ]
+   },
+   {
+    "date": "2026-08-28",
+    "group": "easy",
+    "values": [
+     59,
+     47
+    ]
+   },
+   {
+    "date": "2026-08-29",
+    "group": "endurance",
+    "values": [
+     65,
+     49
+    ]
+   },
+   {
+    "date": "2026-08-30",
+    "group": "endurance",
+    "values": [
+     60,
+     47
+    ]
+   },
+   {
+    "date": "2026-08-31",
+    "group": "easy",
+    "values": [
+     59,
+     47
+    ]
+   },
+   {
+    "date": "2026-09-01",
+    "group": "easy",
+    "values": [
+     57,
+     46
+    ]
+   },
+   {
+    "date": "2026-09-02",
+    "group": "interval",
+    "values": [
+     47,
+     46
+    ]
+   },
+   {
+    "date": "2026-09-03",
+    "group": "easy",
+    "values": [
+     62,
+     46
+    ]
+   },
+   {
+    "date": "2026-09-04",
+    "group": "easy",
+    "values": [
+     59,
+     48
+    ]
+   },
+   {
+    "date": "2026-09-05",
+    "group": "endurance",
+    "values": [
+     56,
+     50
+    ]
+   },
+   {
+    "date": "2026-09-06",
+    "group": "endurance",
+    "values": [
+     66,
+     47
+    ]
+   },
+   {
+    "date": "2026-09-07",
+    "group": "easy",
+    "values": [
+     68,
+     45
+    ]
+   },
+   {
+    "date": "2026-09-08",
+    "group": "easy",
+    "values": [
+     65,
+     48
+    ]
+   },
+   {
+    "date": "2026-09-10",
+    "group": "easy",
+    "values": [
+     56,
+     45
+    ]
+   },
+   {
+    "date": "2026-09-11",
+    "group": "easy",
+    "values": [
+     64,
+     46
+    ]
+   },
+   {
+    "date": "2026-09-12",
+    "group": "endurance",
+    "values": [
+     56,
+     47
+    ]
+   },
+   {
+    "date": "2026-09-13",
+    "group": "endurance",
+    "values": [
+     69,
+     48
+    ]
+   },
+   {
+    "date": "2026-09-14",
+    "group": "easy",
+    "values": [
+     62,
+     48
+    ]
+   },
+   {
+    "date": "2026-09-15",
+    "group": "easy",
+    "values": [
+     63,
+     48
+    ]
+   },
+   {
+    "date": "2026-09-16",
+    "group": "interval",
+    "values": [
+     54,
+     46
+    ]
+   },
+   {
+    "date": "2026-09-17",
+    "group": "easy",
+    "values": [
+     54,
+     45
+    ]
+   },
+   {
+    "date": "2026-09-18",
+    "group": "easy",
+    "values": [
+     57,
+     47
+    ]
+   },
+   {
+    "date": "2026-09-19",
+    "group": "endurance",
+    "values": [
+     43,
+     45
+    ]
+   },
+   {
+    "date": "2026-09-20",
+    "group": "easy",
+    "values": [
+     54,
+     47
+    ]
+   },
+   {
+    "date": "2026-09-21",
+    "group": "easy",
+    "values": [
+     53,
+     46
+    ]
+   },
+   {
+    "date": "2026-09-22",
+    "group": "easy",
+    "values": [
+     60,
+     45
+    ]
+   },
+   {
+    "date": "2026-09-23",
+    "group": "interval",
+    "values": [
+     50,
+     44
+    ]
+   },
+   {
+    "date": "2026-09-25",
+    "group": "easy",
+    "values": [
+     57,
+     46
+    ]
+   },
+   {
+    "date": "2026-09-26",
+    "group": "endurance",
+    "values": [
+     61,
+     47
+    ]
+   },
+   {
+    "date": "2026-09-27",
+    "group": "easy",
+    "values": [
+     53,
+     49
+    ]
+   },
+   {
+    "date": "2026-09-28",
+    "group": "easy",
+    "values": [
+     53,
+     47
+    ]
+   },
+   {
+    "date": "2026-09-29",
+    "group": "easy",
+    "values": [
+     57,
+     47
+    ]
+   },
+   {
+    "date": "2026-09-30",
+    "group": "interval",
+    "values": [
+     57,
+     49
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "group": "easy",
+    "values": [
+     54,
+     45
+    ]
+   },
+   {
+    "date": "2026-10-02",
+    "group": "easy",
+    "values": [
+     71,
+     44
+    ]
+   },
+   {
+    "date": "2026-10-03",
+    "group": "endurance",
+    "values": [
+     68,
+     44
+    ]
+   },
+   {
+    "date": "2026-10-04",
+    "group": "endurance",
+    "values": [
+     62,
+     45
+    ]
+   },
+   {
+    "date": "2026-10-05",
+    "group": "easy",
+    "values": [
+     51,
+     43
+    ]
+   },
+   {
+    "date": "2026-10-06",
+    "group": "easy",
+    "values": [
+     57,
+     44
+    ]
+   },
+   {
+    "date": "2026-10-07",
+    "group": "interval",
+    "values": [
+     45,
+     45
+    ]
+   },
+   {
+    "date": "2026-10-08",
+    "group": "easy",
+    "values": [
+     49,
+     44
+    ]
+   },
+   {
+    "date": "2026-10-09",
+    "group": "easy",
+    "values": [
+     63,
+     45
+    ]
+   },
+   {
+    "date": "2026-10-10",
+    "group": "endurance",
+    "values": [
+     49,
+     47
+    ]
+   },
+   {
+    "date": "2026-10-11",
+    "group": "easy",
+    "values": [
+     52,
+     45
+    ]
+   },
+   {
+    "date": "2026-10-12",
+    "group": "easy",
+    "values": [
+     69,
+     46
+    ]
+   },
+   {
+    "date": "2026-10-13",
+    "group": "easy",
+    "values": [
+     62,
+     48
+    ]
+   },
+   {
+    "date": "2026-10-14",
+    "group": "interval",
+    "values": [
+     65,
+     47
+    ]
+   },
+   {
+    "date": "2026-10-15",
+    "group": "easy",
+    "values": [
+     55,
+     48
+    ]
+   },
+   {
+    "date": "2026-10-16",
+    "group": "easy",
+    "values": [
+     70,
+     46
+    ]
+   },
+   {
+    "date": "2026-10-17",
+    "group": "endurance",
+    "values": [
+     60,
+     47
+    ]
+   },
+   {
+    "date": "2026-10-18",
+    "group": "endurance",
+    "values": [
+     54,
+     45
+    ]
+   },
+   {
+    "date": "2026-10-19",
+    "group": "easy",
+    "values": [
+     61,
+     48
+    ]
+   },
+   {
+    "date": "2026-10-20",
+    "group": "easy",
+    "values": [
+     60,
+     45
+    ]
+   },
+   {
+    "date": "2026-10-21",
+    "group": "interval",
+    "values": [
+     55,
+     46
+    ]
+   },
+   {
+    "date": "2026-10-22",
+    "group": "easy",
+    "values": [
+     68,
+     48
+    ]
+   },
+   {
+    "date": "2026-10-23",
+    "group": "easy",
+    "values": [
+     70,
+     49
+    ]
+   },
+   {
+    "date": "2026-10-24",
+    "group": "endurance",
+    "values": [
+     63,
+     46
+    ]
+   },
+   {
+    "date": "2026-10-25",
+    "group": "easy",
+    "values": [
+     58,
+     48
+    ]
+   },
+   {
+    "date": "2026-10-26",
+    "group": "easy",
+    "values": [
+     61,
+     46
+    ]
+   },
+   {
+    "date": "2026-10-27",
+    "group": "easy",
+    "values": [
+     55,
+     45
+    ]
+   },
+   {
+    "date": "2026-10-28",
+    "group": "interval",
+    "values": [
+     52,
+     45
+    ]
+   },
+   {
+    "date": "2026-10-29",
+    "group": "easy",
+    "values": [
+     60,
+     43
+    ]
+   },
+   {
+    "date": "2026-10-30",
+    "group": "easy",
+    "values": [
+     61,
+     44
+    ]
+   },
+   {
+    "date": "2026-10-31",
+    "group": "endurance",
+    "values": [
+     70,
+     43
+    ]
+   },
+   {
+    "date": "2026-11-01",
+    "group": "easy",
+    "values": [
+     65,
+     43
+    ]
+   },
+   {
+    "date": "2026-11-02",
+    "group": "easy",
+    "values": [
+     55,
+     48
+    ]
+   },
+   {
+    "date": "2026-11-03",
+    "group": "easy",
+    "values": [
+     67,
+     47
+    ]
+   },
+   {
+    "date": "2026-11-04",
+    "group": "interval",
+    "values": [
+     49,
+     48
+    ]
+   },
+   {
+    "date": "2026-11-05",
+    "group": "easy",
+    "values": [
+     59,
+     46
+    ]
+   },
+   {
+    "date": "2026-11-06",
+    "group": "easy",
+    "values": [
+     60,
+     45
+    ]
+   },
+   {
+    "date": "2026-11-07",
+    "group": "endurance",
+    "values": [
+     60,
+     50
+    ]
+   },
+   {
+    "date": "2026-11-08",
+    "group": "easy",
+    "values": [
+     62,
+     47
+    ]
+   },
+   {
+    "date": "2026-11-09",
+    "group": "easy",
+    "values": [
+     60,
+     46
+    ]
+   },
+   {
+    "date": "2026-11-10",
+    "group": "easy",
+    "values": [
+     48,
+     47
+    ]
+   },
+   {
+    "date": "2026-11-11",
+    "group": "easy",
+    "values": [
+     60,
+     47
+    ]
+   },
+   {
+    "date": "2026-11-12",
+    "group": "easy",
+    "values": [
+     61,
+     46
+    ]
+   },
+   {
+    "date": "2026-11-13",
+    "group": "easy",
+    "values": [
+     53,
+     44
+    ]
+   },
+   {
+    "date": "2026-11-14",
+    "group": "easy",
+    "values": [
+     56,
+     47
+    ]
+   },
+   {
+    "date": "2026-11-15",
+    "group": "easy",
+    "values": [
+     60,
+     49
+    ]
+   },
+   {
+    "date": "2026-11-16",
+    "group": "easy",
+    "values": [
+     75,
+     49
+    ]
+   },
+   {
+    "date": "2026-11-17",
+    "group": "easy",
+    "values": [
+     70,
+     50
+    ]
+   },
+   {
+    "date": "2026-11-18",
+    "group": "interval",
+    "values": [
+     60,
+     48
+    ]
+   },
+   {
+    "date": "2026-11-19",
+    "group": "easy",
+    "values": [
+     47,
+     49
+    ]
+   },
+   {
+    "date": "2026-11-20",
+    "group": "easy",
+    "values": [
+     58,
+     48
+    ]
+   },
+   {
+    "date": "2026-11-21",
+    "group": "endurance",
+    "values": [
+     55,
+     46
+    ]
+   },
+   {
+    "date": "2026-11-22",
+    "group": "easy",
+    "values": [
+     64,
+     42
+    ]
+   },
+   {
+    "date": "2026-11-23",
+    "group": "easy",
+    "values": [
+     63,
+     44
+    ]
+   },
+   {
+    "date": "2026-11-24",
+    "group": "easy",
+    "values": [
+     60,
+     44
+    ]
+   },
+   {
+    "date": "2026-11-25",
+    "group": "interval",
+    "values": [
+     56,
+     46
+    ]
+   },
+   {
+    "date": "2026-11-26",
+    "group": "easy",
+    "values": [
+     59,
+     45
+    ]
+   },
+   {
+    "date": "2026-11-27",
+    "group": "easy",
+    "values": [
+     73,
+     45
+    ]
+   },
+   {
+    "date": "2026-11-28",
+    "group": "endurance",
+    "values": [
+     57,
+     47
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "group": "easy",
+    "values": [
+     64,
+     49
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "group": "easy",
+    "values": [
+     64,
+     46
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "group": "interval",
+    "values": [
+     47,
+     47
+    ]
+   }
+  ]
+ },
+ "dashboard": {
+  "id": "weekly-load",
+  "prompt": "Build me a dashboard of my weekly training load per discipline, swim, bike, run and strength, for the last 12 weeks from Intervals.icu. Stacked bars, so I see at a glance how the run share comes back.",
+  "metric": "Intervals.icu training load",
+  "weeks": [
+   {
+    "week": "2026-09-07",
+    "swim": 63,
+    "bike": 221,
+    "run": 206,
+    "strength": 0
+   },
+   {
+    "week": "2026-09-14",
+    "swim": 70,
+    "bike": 229,
+    "run": 204,
+    "strength": 0
+   },
+   {
+    "week": "2026-09-21",
+    "swim": 63,
+    "bike": 226,
+    "run": 143,
+    "strength": 0
+   },
+   {
+    "week": "2026-09-28",
+    "swim": 64,
+    "bike": 249,
+    "run": 62,
+    "strength": 0
+   },
+   {
+    "week": "2026-10-05",
+    "swim": 66,
+    "bike": 248,
+    "run": 0,
+    "strength": 20
+   },
+   {
+    "week": "2026-10-12",
+    "swim": 68,
+    "bike": 245,
+    "run": 0,
+    "strength": 31
+   },
+   {
+    "week": "2026-10-19",
+    "swim": 34,
+    "bike": 174,
+    "run": 73,
+    "strength": 46
+   },
+   {
+    "week": "2026-10-26",
+    "swim": 68,
+    "bike": 178,
+    "run": 83,
+    "strength": 49
+   },
+   {
+    "week": "2026-11-02",
+    "swim": 35,
+    "bike": 198,
+    "run": 89,
+    "strength": 46
+   },
+   {
+    "week": "2026-11-09",
+    "swim": 50,
+    "bike": 106,
+    "run": 56,
+    "strength": 47
+   },
+   {
+    "week": "2026-11-16",
+    "swim": 69,
+    "bike": 191,
+    "run": 71,
+    "strength": 46
+   },
+   {
+    "week": "2026-11-23",
+    "swim": 71,
+    "bike": 197,
+    "run": 81,
+    "strength": 47
+   }
+  ]
+ },
+ "tool": {
+  "id": "swim-splitter",
+  "prompt": "Make me a small tool that splits a pool swim from Intervals.icu into its segments, with distance, time and pace per 100 m for each, so I can check my CSS sets without counting lengths.",
+  "segments": [
+   {
+    "distance": 200,
+    "time": "4:20",
+    "pace": "2:10"
+   },
+   {
+    "distance": 100,
+    "time": "2:00",
+    "pace": "2:00"
+   },
+   {
+    "distance": 100,
+    "time": "2:05",
+    "pace": "2:05"
+   },
+   {
+    "distance": 100,
+    "time": "2:00",
+    "pace": "2:00"
+   },
+   {
+    "distance": 100,
+    "time": "2:05",
+    "pace": "2:05"
+   },
+   {
+    "distance": 200,
+    "time": "4:15",
+    "pace": "2:08"
+   },
+   {
+    "distance": 200,
+    "time": "4:30",
+    "pace": "2:15"
+   }
+  ]
+ }
+}

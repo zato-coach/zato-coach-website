@@ -1,0 +1,97 @@
+/*
+ * Forced colours: a contrast theme of the system replaces the colours of the page.
+ * It takes away background colours and gradients, and with them each shape that is drawn with one.
+ */
+
+@media (forced-colors: active) {
+  /* A shape gets the text colour of the theme. */
+  .lane__tail,
+  .lane__comet::after,
+  .minutes__mark,
+  .pipe__line::before,
+  .pipe__line i,
+  .case__ask::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .qa__question::after {
+    forced-color-adjust: none;
+    background:
+      linear-gradient(CanvasText, CanvasText) center / 100% 1.5px no-repeat,
+      linear-gradient(CanvasText, CanvasText) center / 1.5px 100% no-repeat;
+  }
+
+  .qa[open] > .qa__question::after {
+    background: linear-gradient(CanvasText, CanvasText) center / 100% 1.5px no-repeat;
+  }
+
+  .button {
+    border: 1px solid;
+  }
+
+  /* The chosen item of a set gets the highlight colours of the theme. */
+  .ways__tab {
+    padding-inline: 8px;
+  }
+
+  .ways__pick:checked + .ways__tab,
+  .tree__pick:checked + .tree__row,
+  .flow__names li[aria-current] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .ways__pick:focus-visible + .ways__tab,
+  [data-keys] .ways__pick:focus + .ways__tab,
+  .tree__row--folder:focus-visible,
+  .tree__pick:focus-visible + .tree__row,
+  [data-keys] .tree__pick:focus + .tree__row,
+  [data-keys] .sheet:focus {
+    outline-color: CanvasText;
+  }
+
+  .props__status[data-status='active']::before {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background: CanvasText;
+  }
+
+  /* A picture keeps the colours of the page, on its own ground. */
+  .tier__box,
+  .layer__key,
+  .dots,
+  .load {
+    forced-color-adjust: none;
+    background: var(--ground);
+    box-shadow: 0 0 0 var(--around) var(--ground);
+    color: var(--fg);
+  }
+
+  .tier__box {
+    --ground: var(--bg);
+    --around: 0;
+  }
+
+  .layer__key {
+    --ground: var(--bg);
+    --around: 2px;
+  }
+
+  .dots,
+  .load {
+    --ground: var(--bg-raised);
+    --around: 14px;
+  }
+
+  /* The scopes at the sides of the wheel keep the full strength of the text. The plate of the slot in the middle is a frame. */
+  .js:not([data-motion-paused]) .scopes__window {
+    --dim: #000;
+  }
+
+  .js:not([data-motion-paused]) .scopes__window::before {
+    border: 1px solid;
+  }
+}

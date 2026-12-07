@@ -1,0 +1,67 @@
+menu: The conversation
+kicker: What it feels like
+headline: It is a conversation.
+lead: >
+  The coach reads your data directly from the platforms and says what it sees.
+  You discuss it and decide. Then the coach writes down what you agreed in your
+  workspace and pushes updates to your platforms.
+speakers:
+  user: Bob
+  coach: Coach
+# What the coach does between two turns. Each kind is a row of the chat: the
+# name of the coach, then this label.
+work:
+  reads: reads workspace
+  pulls: pulls from platforms
+  writes: writes workspace
+  pushes: pushes to platforms
+# The last turn of the chat before the ride: the month review of the demo workspace
+# (coaching-sessions/2026/261116-review-month-rebuild). {first}, {last} and
+# {platform} are from its actions. Its second sentence is not from the document.
+earlier: Weeks {first} to {last} successfully pushed to {platform}. They will be available on your watch and bike computer.
+# Between the two chats, after the day of the ride.
+ride: Bob rides.
+# After the day of the second chat.
+new_chat: New chat
+# The second chat, row by row. A turn has `speaker` and `speech`. Work of the
+# coach has `work` (a key of `work` above) and `notes`.
+# `speech` is from the discussion in the session document
+# coaching-sessions/2026/261119-review-session-bike-threshold of the demo workspace.
+# It may leave words out, but each sentence must be in the document. A test checks this.
+# A note with `file` shows the place of that file of the demo workspace.
+# A note with `platform: true` shows the name of the platform of the demo
+# workspace: {platform} of the month review above. `says` is what the coach
+# reads or writes there. The build takes its numbers and days from the session
+# document: the plan is {repeats} x {interval_minutes} min at {low} to {high} W,
+# interval 1 of the ride of {ride_day} came to {power_1} W and {heart_rate_1}
+# bpm, and the review changes the ride of {next_day}, in week {next_week} of
+# the block, to {next_workout}.
+rows:
+  - speaker: user
+    speech: How did the first 2 x 15 go? The end of the second one felt like a grind.
+  - work: reads
+    notes:
+      - file: bike-2026-autumn
+        says: "Plan: {repeats} x {interval_minutes} min at {low} to {high} W."
+  - work: pulls
+    notes:
+      - platform: true
+        says: "Ride of {ride_day}. Interval 1: {power_1} W, {heart_rate_1} bpm. Interval 2: {power_2} W, {heart_rate_2} bpm."
+  - speaker: coach
+    speech: You paid in interval 2 for the first 5 min of interval 1. I propose to change the Nov 25 workout in Intervals.icu from 2 x 15 min at 225 to 238 W to 2 x 15 min at 230 W. OK?
+  - speaker: user
+    speech: OK, change it. 230 W from the start.
+  - work: writes
+    notes:
+      - file: 261119-review-session-bike-threshold
+      - file: 261119-hr-drift-threshold-even-start
+      - file: bike-2026-autumn
+        says: "Week {next_week}: {next_workout}."
+  - work: pushes
+    notes:
+      - platform: true
+        says: "Workout of {next_day}: {next_workout}."
+  - speaker: coach
+    speech: Done. The Nov 25 workout in Intervals.icu is now 2 x 15 min at 230 W, 5 min easy between.
+# Below the chats. {earlier_day} and {review_day} are the days of the two session documents.
+source: After the session documents of {earlier_day} and {review_day} in the [demo workspace](demo). Shortened.

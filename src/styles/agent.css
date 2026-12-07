@@ -1,0 +1,277 @@
+/* The agent: the coach as a robot head, with your platforms, you, the inbox and the workspace around it. */
+
+.agent {
+  --travel: 110svh;
+}
+
+.agent__stage {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 4vh, 40px);
+  padding-block: clamp(56px, 10vh, 104px);
+}
+
+.agent__figure {
+  width: min(100%, 400px);
+  justify-self: center;
+}
+
+/* In view, the figure comes first: it arrives from the first screen before the text does. */
+.agent[data-live='pinned'] .agent__figure {
+  order: -1;
+}
+
+/* In one column the text is below the figure then. It makes room when the mark leaves for the loop section. */
+@media (max-width: 899.98px) {
+  .agent .head {
+    transition: opacity 160ms var(--ease);
+  }
+
+  .agent[data-mark-away] .head {
+    opacity: 0;
+  }
+}
+
+/*
+ * The head is grown and the track is gone. On the way in from the first screen
+ * the head grows. In the last state of the stage it goes back into the mark:
+ * `--left`. That state counts only while the stage stays in view.
+ */
+
+.agent .lap {
+  --left: 0;
+  --grown: calc(var(--arriving, 1) * (1 - var(--left)));
+}
+
+.agent[data-live='pinned'] .lap {
+  --left: var(--state-leave, 0);
+}
+
+/* On the way into the loop section the agent goes. */
+.agent .lap__agent {
+  opacity: clamp(0, calc(1 - 1.6 * var(--leaving, 0)), 1);
+}
+
+/* The setup around the head. It leaves before the mark comes back. */
+
+.agent__setup {
+  position: absolute;
+  inset: 0;
+  opacity: clamp(0, calc(1 - 3 * var(--left)), 1);
+}
+
+.agent__links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--fg-soft);
+}
+
+/* The lines to the platforms: dashed, one after the other. */
+.agent__link--platform {
+  stroke-width: 1px;
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+  opacity: clamp(0, calc(var(--state-platforms, 1) * 5 - var(--i)), 1);
+}
+
+/* These lines draw by their length, so their stroke scales with the figure. The gap is longer than the line: nothing shows of a line that has not started. */
+.agent__link--talk,
+.agent__link--keeps,
+.agent__link--shares {
+  stroke-width: 0.18px;
+  stroke-dasharray: 1 2;
+}
+
+.agent__link--you {
+  stroke: var(--warm);
+}
+
+.agent__link--talk {
+  stroke-dashoffset: calc(1 - clamp(0, (var(--state-talk, 1) - 0.2) * 2.5, 1));
+}
+
+.agent__link--keeps {
+  stroke: var(--accent);
+  stroke-dashoffset: calc(1 - clamp(0, var(--state-workspace, 1) * 2.5, 1));
+}
+
+.agent__link--shares {
+  stroke-dashoffset: calc(1 - clamp(0, (var(--state-workspace, 1) - 0.55) * 2.5, 1));
+}
+
+.agent__bubble {
+  fill: var(--bg-raised);
+  stroke: var(--accent);
+  stroke-width: 0.18px;
+  stroke-linejoin: round;
+  opacity: clamp(0, calc((var(--state-talk, 1) - 0.6) * 4), 1);
+}
+
+.agent__dot {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.agent__platform,
+.agent__you,
+.agent__drop,
+.agent__tray,
+.agent__workspace {
+  position: absolute;
+  font: 400 clamp(0.5625 * var(--figure-rem), 2.9cqi, 0.75rem) / 1.2 var(--mono);
+}
+
+/* A platform is round. */
+.agent__platform {
+  transform: translate(-50%, -100%);
+  padding: 0.42em 0.8em 0.46em;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--bg-raised);
+  white-space: nowrap;
+  opacity: clamp(0, calc(var(--state-platforms, 1) * 5 - var(--i)), 1);
+}
+
+.agent__platform--more {
+  border-style: dashed;
+  background: none;
+  color: var(--fg-soft);
+}
+
+.agent__you {
+  transform: translate(-50%, -50%);
+  padding: 0.5em 0.9em 0.54em;
+  border: 1px solid var(--warm);
+  border-radius: 999px;
+  background: var(--bg);
+  font-weight: 500;
+  color: var(--warm);
+  opacity: clamp(0, calc(var(--state-talk, 1) * 3), 1);
+}
+
+/*
+ * The inbox. The files that you drop are on the line from you, at the left
+ * edge of the figure: each comes down into its place. The tray has no top,
+ * and a rim at each side.
+ */
+
+.agent__drop {
+  --in: clamp(0, calc((var(--state-inbox, 1) - 0.1 - var(--i) * 0.12) * 8), 1);
+  left: 0;
+  transform: translateY(calc(-50% - (1 - var(--in)) * 0.8em));
+  padding: 0.24em 0.55em 0.28em;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--bg-raised);
+  white-space: nowrap;
+  opacity: var(--in);
+}
+
+.agent__tray {
+  transform: translate(-50%, -50%);
+  padding: 0.45em 0.7em;
+  border: solid var(--accent);
+  border-width: 0 1px 1px;
+  border-radius: 0 0 4px 4px;
+  background: var(--bg-raised);
+  font-weight: 500;
+  color: var(--accent);
+  opacity: clamp(0, calc(var(--state-inbox, 1) * 6), 1);
+}
+
+.agent__tray::before,
+.agent__tray::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 0.45em;
+  border-top: 1px solid var(--accent);
+}
+
+.agent__tray::before {
+  right: 100%;
+}
+
+.agent__tray::after {
+  left: 100%;
+}
+
+/* A file has corners. */
+.agent__workspace {
+  display: grid;
+  justify-items: center;
+  gap: 0.6em;
+  padding: 0.8em 0.6em 0.85em;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--bg-raised);
+  text-align: center;
+  opacity: clamp(0, calc((var(--state-workspace, 1) - 0.3) * 4), 1);
+}
+
+.agent__label {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.agent__files {
+  display: flex;
+  gap: 0.5em;
+}
+
+/* One file: its frontmatter at the top, its text below. */
+.agent__file {
+  width: 1.5em;
+  height: 1.9em;
+  border: 1px solid var(--fg-soft);
+  border-radius: 2px;
+  background:
+    linear-gradient(var(--fg-soft), var(--fg-soft)) 50% 0.3em / 0.8em 1px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) 50% 0.75em / 0.8em 1px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) 50% 1.1em / 0.8em 1px no-repeat;
+}
+
+/* The files that came through the inbox, one after the other. `--go` is the way of a file from the tray into the workspace. */
+.agent__file--moves,
+.agent__file--filed {
+  --go: clamp(0, calc((var(--state-inbox, 1) - 0.5 - var(--i) * 0.14) * 5), 1);
+  border-color: var(--warm);
+}
+
+.agent__file--moves {
+  position: absolute;
+  left: calc(var(--from) + (var(--to) - var(--from)) * var(--go));
+  transform: translateY(-50%);
+  font: 400 clamp(0.5625 * var(--figure-rem), 2.9cqi, 0.75rem) / 1.2 var(--mono);
+  background-color: var(--bg-raised);
+  opacity: clamp(0, calc(min(var(--go), 1 - var(--go)) * 12), 1);
+}
+
+.agent__file--filed {
+  opacity: clamp(0, calc((var(--go) - 0.85) * 8), 1);
+}
+
+.agent__note {
+  color: var(--fg-soft);
+}
+
+@media (min-width: 900px) {
+  .agent__stage {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+  }
+
+  .agent .head {
+    grid-area: 1 / 1;
+  }
+
+  .agent__figure {
+    grid-area: 1 / 2;
+    width: min(100%, 560px, 100svh - var(--header) - 96px);
+    justify-self: end;
+  }
+}

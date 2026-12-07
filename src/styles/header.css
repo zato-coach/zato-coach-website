@@ -1,0 +1,122 @@
+/* With the script the header stays in view on a screen and takes the tone of the section under it. Without, and on paper, it stays at the top of the page. */
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: var(--header);
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg);
+  color: var(--fg);
+  border-bottom: 1px solid var(--rule);
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease),
+    border-color 200ms var(--ease);
+}
+
+@media screen {
+  .js .header {
+    position: fixed;
+  }
+}
+
+.header__home {
+  display: block;
+  line-height: 0;
+  margin-left: -4px;
+  padding: 4px;
+}
+
+.lockup {
+  height: 30px;
+  width: auto;
+}
+
+.lockup__mark {
+  fill: var(--accent);
+  transition: fill 200ms var(--ease);
+}
+
+.header__tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: -10px;
+}
+
+.header__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.header__icon:hover {
+  color: var(--accent);
+}
+
+/* In a window that is lower than its list, the menu scrolls. */
+.menu {
+  position: fixed;
+  inset: calc(var(--header) + 8px) var(--gutter) auto auto;
+  max-height: calc(100dvh - var(--header) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  min-width: 14rem;
+  padding: 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--bg-raised);
+  color: var(--fg);
+  box-shadow: 0 12px 32px -16px rgb(19 35 38 / 0.35);
+}
+
+/* A browser without popovers shows neither the menu nor its button. */
+@supports not selector(:popover-open) {
+  .menu,
+  .header__menu-button {
+    display: none;
+  }
+}
+
+.menu__list {
+  counter-reset: section;
+}
+
+.menu__list a {
+  counter-increment: section;
+  display: flex;
+  gap: 0.9em;
+  align-items: baseline;
+  padding: 0.5em 0.7em;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 1.0625rem;
+}
+
+.menu__list a::before {
+  content: counter(section, decimal-leading-zero);
+  font: 400 0.75rem/1 var(--mono);
+  color: var(--fg-soft);
+}
+
+.menu__note {
+  margin-left: auto;
+  padding-left: 1.2em;
+  font: 400 0.75rem/1 var(--mono);
+  color: var(--fg-soft);
+}
+
+.menu__list a:hover {
+  background: var(--bg);
+  color: var(--accent);
+}

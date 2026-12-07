@@ -1,0 +1,588 @@
+/* Charts. A series has one colour in every chart. Text is in the text colours. */
+
+[data-series='run'] {
+  --tone: var(--series-1);
+}
+
+[data-series='bike'] {
+  --tone: var(--series-2);
+}
+
+[data-series='swim'] {
+  --tone: var(--series-3);
+}
+
+[data-series='strength'] {
+  --tone: var(--series-4);
+}
+
+/*
+ * A mark and what it says when the pointer is on it. `--at` is the place of
+ * the mark in its row of `--marks` marks. On a narrow window the tip stands
+ * in the middle above the chart, so that it stays inside. On a wide one it
+ * stands above its mark. The tip reaches down to its mark, so that the
+ * pointer can go from the mark onto the tip.
+ */
+
+.tip {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--at) * -100%);
+  bottom: 100%;
+  width: calc(var(--marks) * 100%);
+  padding-bottom: 6px;
+  display: flex;
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 120ms var(--ease);
+}
+
+.tip__box {
+  display: grid;
+  gap: 3px;
+  padding: 8px 11px 9px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 0.6875rem/1.25 var(--mono);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tip__title {
+  margin-bottom: 2px;
+  font-weight: 500;
+}
+
+.tip__row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tip__row b {
+  min-width: 2em;
+  font-weight: 500;
+  text-align: right;
+}
+
+.tip__key {
+  width: 10px;
+  height: 3px;
+  background: var(--tone);
+}
+
+.tip__row:not(:has(.tip__key)) {
+  padding-left: 17px;
+}
+
+.chart__hit[data-open] .tip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.chart__hit[data-open] {
+  background: rgb(19 35 38 / 0.06);
+}
+
+@media (hover: hover) {
+  .chart__hit:hover .tip {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .chart__hit:hover {
+    background: rgb(19 35 38 / 0.06);
+  }
+}
+
+/* The script marks a mark that has no room for its tip above it. */
+.chart__hit[data-tip-below] .tip {
+  top: 100%;
+  bottom: auto;
+  padding: 6px 0 0;
+}
+
+/* Escape closes a tip until the pointer leaves its mark. */
+.chart__hit[data-shut] .tip {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (min-width: 900px) {
+  .tip {
+    left: 50%;
+    width: max-content;
+    transform: translateX(-50%);
+  }
+
+  .chart__hit--start .tip {
+    left: 0;
+    transform: none;
+  }
+
+  .chart__hit--end .tip {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}
+
+/* The numbers of a chart as a table. */
+
+.chart-table {
+  margin-top: 6px;
+  font: 400 0.75rem/1.4 var(--mono);
+}
+
+.chart-table summary {
+  width: fit-content;
+  padding-block: 5px;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.chart-table__scroll {
+  overflow-x: auto;
+}
+
+.chart-table table,
+.segments {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-table table {
+  margin-top: 6px;
+}
+
+.chart-table th,
+.chart-table td {
+  padding: 3px 0 3px clamp(8px, 3vw, 18px);
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.chart-table th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+/* The name of a group of rows. */
+.chart-table .chart-table__group {
+  padding-top: 9px;
+  font-weight: 500;
+}
+
+/* The name of a column breaks into lines on a narrow window. The numbers do not. */
+.chart-table thead th {
+  border-bottom: 1px solid var(--rule);
+  color: var(--fg-soft);
+  white-space: normal;
+  vertical-align: bottom;
+}
+
+/*
+ * The study: one panel per measure, one row per type of day, one dot per
+ * morning. A panel has `--cells` whole values on its scale, and a mark stands
+ * `--at` cells from the first one. The panel with the most cells (`--most`)
+ * sets the size of a dot. A panel with fewer cells puts `--per` dots of one
+ * value side by side.
+ */
+
+.dots {
+  container: dots / inline-size;
+  display: grid;
+  gap: 16px;
+}
+
+.dots__panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 10px;
+}
+
+.dots__panel {
+  display: grid;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+
+.dots__panel + .dots__panel {
+  margin-top: 12px;
+}
+
+/* Side by side, a type of day is on the same line in both panels. */
+@container dots (min-width: 36rem) {
+  .dots__panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+
+  .dots__panel + .dots__panel {
+    margin-top: 0;
+  }
+}
+
+.dots__title {
+  font: 500 0.75rem/1.3 var(--mono);
+  letter-spacing: 0.02em;
+}
+
+.dots__title span {
+  margin-left: 0.3em;
+  font-weight: 400;
+  color: var(--fg-soft);
+}
+
+/* A row is as wide as its panel. The size of a dot comes from this width. */
+.dots__row {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 3px;
+}
+
+/* The tip of a row stands above the rows next to it. */
+.dots__row:hover,
+.dots__row[data-open] {
+  z-index: 2;
+}
+
+.dots__name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  font: 400 0.6875rem/1.4 var(--mono);
+}
+
+.dots__name b {
+  font-weight: 500;
+}
+
+/* The numbers stand at the right end, below the name where the row is narrow. They come last. */
+.dots__difference {
+  margin-left: auto;
+  color: var(--fg-soft);
+  white-space: nowrap;
+  opacity: clamp(0, calc(var(--p, 1) * 6 - 5), 1);
+}
+
+.dots__difference--clear {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+/* The mean and its interval are in a strip above the dots. */
+.dots__plot {
+  --pitch: clamp(5px, calc(100cqi / var(--most)), 8px);
+  --dot: calc(var(--pitch) - 2px);
+  --strip: 15px;
+  position: relative;
+  height: calc(var(--strip) + var(--rows) * var(--pitch) + 2px);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* A dot has a whole number of pixels where the browser can round. */
+@supports (width: round(down, 7.5px, 1px)) {
+  .dots__plot {
+    --pitch: clamp(5px, round(down, calc(100cqi / var(--most)), 1px), 8px);
+  }
+}
+
+.dots__stack,
+.dots__reference,
+.dots__interval,
+.dots__mean {
+  position: absolute;
+  left: calc((var(--at) + 0.5) / var(--cells) * 100%);
+}
+
+.dots__stack {
+  bottom: 1px;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: center;
+  width: calc(var(--per) * var(--pitch));
+  transform: translateX(-50%);
+}
+
+/* The dots come in the order of the days. */
+.dots__dot {
+  flex: none;
+  width: var(--dot);
+  height: var(--dot);
+  margin: 1px;
+  border-radius: 50%;
+  background: var(--fg-soft);
+  opacity: clamp(0, calc(var(--p, 1) * var(--days) * 1.5 - var(--i, 0)), 1);
+}
+
+/* Then the means and their intervals. */
+.dots__reference,
+.dots__interval,
+.dots__mean {
+  opacity: clamp(0, calc(var(--p, 1) * 6 - 4), 1);
+}
+
+.dots__reference {
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--fg-soft);
+}
+
+.dots__interval {
+  --at: var(--from);
+  top: 4px;
+  width: calc((var(--to) - var(--from)) / var(--cells) * 100%);
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.dots__mean {
+  top: 0;
+  width: 2px;
+  height: 12px;
+  margin-left: -1px;
+  background: var(--fg);
+  box-shadow: 0 0 0 1px var(--bg-raised);
+}
+
+.dots__axis {
+  position: relative;
+  height: 0.6875rem;
+  margin-top: -5px;
+  font: 400 0.6875rem/1 var(--mono);
+  color: var(--fg-soft);
+}
+
+.dots__axis li {
+  position: absolute;
+  left: calc((var(--at) + 0.5) / var(--cells) * 100%);
+  transform: translateX(-50%);
+}
+
+.dots__legend {
+  --dot: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font: 400 0.6875rem/1.4 var(--mono);
+  color: var(--fg-soft);
+}
+
+.dots__legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dots__key {
+  flex: none;
+}
+
+.dots__key--estimate {
+  position: relative;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.dots__key--estimate::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: -4px;
+  width: 2px;
+  height: 12px;
+  background: var(--fg);
+  box-shadow: 0 0 0 1px var(--bg-raised);
+}
+
+.dots__key--reference {
+  height: 12px;
+  border-left: 1px solid var(--fg-soft);
+}
+
+/* The tip of a row is not wider than the row: its lines break. */
+.dots .tip__box {
+  max-width: min(100cqi, 19rem);
+  white-space: normal;
+}
+
+.dots .tip__row {
+  align-items: baseline;
+  padding-left: 0;
+}
+
+.dots .tip__row b {
+  flex: none;
+  min-width: 0;
+}
+
+/* The dashboard: one column per week, one segment per discipline. */
+
+.load {
+  --axis: 30px;
+  --labels: 64px;
+  display: grid;
+  gap: 8px;
+}
+
+.load__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-bottom: 10px;
+  font: 400 0.75rem/1.3 var(--mono);
+}
+
+.load__legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.load__legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--tone);
+}
+
+.load__plot {
+  position: relative;
+  height: clamp(150px, 20vh, 190px);
+  margin-inline: var(--axis) var(--labels);
+}
+
+.load__tick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--at) * 100%);
+  border-top: 1px solid var(--rule);
+}
+
+.load__tick:first-child {
+  z-index: 1;
+  border-color: var(--fg-soft);
+}
+
+.load__tick b {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 0;
+  transform: translateY(-50%);
+  font: 400 0.6875rem/1 var(--mono);
+  color: var(--fg-soft);
+}
+
+.load__weeks {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--marks), minmax(0, 1fr));
+}
+
+.load__week {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* The columns grow one after the other. */
+.load__bar {
+  --q: clamp(0, calc((var(--p, 1) * (var(--marks) + 4) - var(--at)) / 4), 1);
+  display: flex;
+  flex-direction: column-reverse;
+  width: min(22px, 64%);
+  height: 100%;
+  transform: scaleY(var(--q));
+  transform-origin: bottom;
+}
+
+.load__segment {
+  flex: none;
+  height: calc(var(--v) * 100%);
+  border-top: 2px solid var(--bg-raised);
+  background: var(--tone);
+}
+
+.load__segment--end {
+  border-top: 0;
+  border-radius: 4px 4px 0 0;
+}
+
+.load__labels {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  bottom: 0;
+}
+
+.load__label {
+  position: absolute;
+  left: 4px;
+  bottom: calc(var(--at) * 100%);
+  transform: translateY(50%);
+  font: 400 calc(0.6875 * var(--figure-rem)) / 1 var(--mono);
+  white-space: nowrap;
+  opacity: clamp(0, calc(var(--p, 1) * 8 - 7), 1);
+}
+
+.load__days,
+.load__months {
+  display: grid;
+  grid-template-columns: repeat(var(--marks), minmax(0, 1fr));
+  margin-inline: var(--axis) var(--labels);
+  font: 400 0.6875rem/1 var(--mono);
+  text-align: center;
+  color: var(--fg-soft);
+}
+
+.load__months li {
+  padding: 1px 0 1px 5px;
+  border-left: 1px solid var(--rule);
+  text-align: left;
+}
+
+/* On a narrow window every second week carries its day. */
+@media (max-width: 460px) {
+  .load__days li:nth-child(even) {
+    visibility: hidden;
+  }
+}
+
+/* The tool: the table it prints. */
+
+.segments {
+  padding: 0;
+  font: 400 0.8125rem/1.6 var(--mono);
+}
+
+.segments th,
+.segments td {
+  padding: 0 0 0 clamp(18px, 4vw, 40px);
+  font-weight: 400;
+  text-align: right;
+}
+
+.segments th:first-child,
+.segments td:first-child {
+  padding-left: 0;
+}
+
+.segments th {
+  border-bottom: 1px solid var(--rule);
+  color: var(--fg-soft);
+}
+
+.segments tbody tr {
+  opacity: clamp(0, calc(var(--p, 1) * (var(--n) + 1) - var(--i)), 1);
+}

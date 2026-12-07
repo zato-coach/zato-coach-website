@@ -1,0 +1,32 @@
+menu: What a coach is
+kicker: What a coach is
+headline: A coach is more than knowledge.
+lead: >
+  A language model knows training science. A coach also needs a method, a
+  memory, your data and tools. The Zato plugin adds these four.
+# The lanes of the figure, in two groups: what the model has, and what Zato adds.
+# Each lane that Zato adds is one of the four sections that follow. Its `id` is
+# the id of that section. Its `name` is the kicker of that section and its note
+# in the menu.
+groups:
+  - state: model
+    from: The LLM has
+    lanes:
+      - id: knowledge
+        name: Knowledge
+        line: General training science and widely used frameworks.
+  - state: zato
+    from: Zato coach plugin adds
+    lanes:
+      - id: method
+        name: Method
+        line: The coaching persona, and a consistent framework.
+      - id: memory
+        name: Memory
+        line: Your coaching sessions, dossiers, and pins, all interconnected.
+      - id: data
+        name: Data
+        line: Your workouts and health data, from your platforms or the inbox.
+      - id: tools
+        name: Tools
+        line: Studies, dashboards and small tools, built on request.

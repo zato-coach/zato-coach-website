@@ -1,0 +1,51 @@
+# The two pages next to the main page.
+# The title of the document of a page. {title} is the title of the page.
+document_title: "Zato: {title}"
+back:
+  label: Back to the main page
+  link: home
+# `link` is a name from the links of site.yaml. For a page it gives the file name.
+# `title` is also the label of the link to the page in the footer.
+# `body` is the text of the page: a list of paragraphs and headings. A
+# paragraph can have links, as [text](name of a link in site.yaml). It keeps
+# its line breaks, so an address is one paragraph that starts with "- |" and
+# has one line per line of the address. A heading is "- heading: The heading".
+# A paragraph with ": " in it or ":" at its end goes in quotes or after "- |".
+# The style rules of the copy do not hold for `body`: a legal text can have a dash.
+# `lang` is the language of the title and the text of a page that is not in
+# English: "lang: de" for a German Impressum.
+# A page without a paragraph in `body` is not built, and the footer has no link
+# to it. The build for a publish stops while a page has none.
+pages:
+  - link: impressum
+    title: Impressum
+    description: Impressum of the Zato website.
+    lang: de
+    body:
+      - heading: Angaben gemäß § 5 DDG
+      - |
+        Helge Esch
+        Josua Sassen
+      - heading: Kontakt
+      - "E-Mail: helge@esch-energy.de"
+  - link: privacy
+    title: Privacy
+    description: Privacy notice of the Zato website.
+    body:
+      - heading: Who is responsible
+      - |
+        Helge Esch
+        Josua Sassen
+        E-mail: helge@esch-energy.de
+      - heading: Hosting on GitHub Pages
+      - "This website is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you open a page, GitHub processes your IP address and the data of the request (time, page, browser) in server logs. GitHub does this to deliver the website and to keep it secure. The legal basis is Art. 6(1)(f) GDPR: our legitimate interest in a website that works and is secure. GitHub can process this data in the USA. GitHub bases such transfers on the EU-US Data Privacy Framework and on standard contractual clauses. Details are in the [GitHub privacy statement](github_privacy)."
+      - heading: No cookies, no tracking
+      - This website sets no cookies, stores nothing in your browser, uses no analytics and loads no files from other hosts.
+      - heading: E-mail
+      - When you send us an e-mail, we use your address and your message only to answer you. We delete the e-mail when the matter is closed, unless the law requires us to keep it.
+      - heading: Links to other websites
+      - This website links to GitHub and LinkedIn. When you follow such a link, the privacy rules of that website apply.
+      - heading: Your rights
+      - "You have the right to access your personal data (Art. 15 GDPR), to have it corrected (Art. 16), erased (Art. 17) or restricted (Art. 18), to data portability (Art. 20), and to object to its processing (Art. 21). You can also complain to a data protection supervisory authority (Art. 77). To use your rights, write to us at the e-mail address above."
+      - heading: Status
+      - December 2026

@@ -1,0 +1,574 @@
+/* The workspace: a folder tree, the arcs of the links, and one file as a page. */
+
+.memory__stage {
+  padding-block: clamp(72px, 12vh, 128px);
+  gap: clamp(24px, 4.4vh, 44px);
+}
+
+.folder {
+  display: grid;
+  gap: 6px 0;
+}
+
+.folder__label {
+  font: 500 0.75rem/1.5 var(--mono);
+  color: var(--fg-soft);
+}
+
+.folder__label span,
+.folder__hint {
+  font: 400 0.75rem/1.5 var(--mono);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--fg-soft);
+}
+
+.folder__label span {
+  display: block;
+}
+
+.folder__hint {
+  color: var(--accent);
+  opacity: clamp(0, calc(var(--p, 1) * var(--text-rise)), 1);
+}
+
+/*
+ * The tree. Each row that shows has its own line of the grid. The arcs lie in
+ * the gutter on the left. The line of the last row, the inbox, grows with the
+ * row. The last line of the grid takes what the page of the open file needs
+ * more than the rows.
+ */
+
+.tree {
+  --step: 14px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--arcs) minmax(0, 1fr);
+  grid-template-rows: repeat(calc(var(--rows) - 1), var(--row)) minmax(var(--row), auto) auto;
+  margin-top: 8px;
+  margin-left: calc(var(--gutter) * -1 + 4px);
+  font: 400 0.75rem / var(--row) var(--mono);
+}
+
+.tree [hidden] {
+  display: none;
+}
+
+/* The box of the rows. The script measures the way of the figure with it. */
+.tree__rows {
+  grid-column: 1 / -1;
+  grid-row: 1 / calc(var(--rows) + 1);
+  pointer-events: none;
+}
+
+/* A row stands one step further in for each folder it is under, with a hairline for each of them. */
+
+.tree__row {
+  --indent: calc(var(--depth) * var(--step));
+  position: relative;
+  grid-column: 2;
+  padding-inline: calc(6px + var(--indent)) 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: repeating-linear-gradient(to right, transparent 0 10px, var(--rule) 10px 11px, transparent 11px var(--step)) 0 0 / var(--indent) 100% no-repeat;
+  color: var(--fg-soft);
+  opacity: clamp(0, calc(var(--state-folder, 1) * var(--rows) - var(--i)), 1);
+}
+
+/* A folder is a button. Open, it points down. Closed, it points to the side and says how much it holds. */
+
+.tree__row--folder {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tree__row--folder:disabled {
+  cursor: default;
+}
+
+.tree__row--folder::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 10px 0 2px;
+  border: solid currentColor;
+  border-width: 0 1.25px 1.25px 0;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.tree__row--folder[aria-expanded='true']::before {
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.tree__row--folder[aria-expanded='true'] .tree__note {
+  display: none;
+}
+
+.tree__row--folder:enabled:hover,
+.tree__row--file:hover {
+  color: var(--accent);
+}
+
+/* The closed folder that holds the open file. */
+.tree__row--folder[data-holds-open] {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* The row of a file. When it is too narrow, the name is cut and the extension stays. */
+
+.tree__row--file,
+.tree__row--plain {
+  display: flex;
+  padding-left: calc(8px + var(--indent));
+}
+
+.tree__stem {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tree__row--file {
+  color: var(--fg);
+  cursor: pointer;
+}
+
+/*
+ * The inbox does not open. In place of the arrow of a folder it has a tray,
+ * and its name starts where the name of a folder starts. In a row that is too
+ * narrow for the name and the note, the note goes below the name. For that
+ * the lines start where the name starts, less the margin of the note, and
+ * the tray stands before them: by the tray with its margins, less that
+ * margin.
+ */
+
+.tree__row--inbox {
+  --hang: calc(1px + 7px + 7.75px + 1ch - 0.8em);
+  padding-left: calc(6px + var(--indent) + var(--hang));
+  white-space: normal;
+}
+
+.tree__row--inbox::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 4px;
+  margin: 0 calc(7.75px + 1ch) 0 calc(1px - var(--hang));
+  border: solid currentColor;
+  border-width: 0 1.25px 1.25px;
+}
+
+.tree__row--inbox .tree__note {
+  white-space: nowrap;
+}
+
+.tree__note {
+  margin-left: 0.8em;
+  color: var(--fg-soft);
+}
+
+/*
+ * A link to a file of the tree. It is a link when the script has given it its
+ * address. In a row, the whole row is its target.
+ */
+
+.tree__link:any-link,
+.sheet__link:any-link {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.tree__link:any-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.tree__link:focus-visible {
+  outline-offset: 1px;
+}
+
+.tree__row--inbox:has(:any-link):hover {
+  color: var(--accent);
+}
+
+.tree__pick {
+  grid-column: 2 / 3;
+}
+
+.tree__pick:checked + .tree__row {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.tree__row--folder:focus-visible,
+.tree__pick:focus-visible + .tree__row,
+[data-keys] .tree__pick:focus + .tree__row {
+  outline: 2px solid var(--fg);
+  outline-offset: 1px;
+}
+
+/*
+ * The page and the arcs of a file show while its row is chosen. With the
+ * script they stay when a folder hides the row: the script marks the page.
+ */
+
+.tree__arcs,
+.sheet {
+  display: none;
+}
+
+.tree__pick:checked + .tree__row + .sheet,
+.tree__pick:checked + .tree__row + .sheet + .tree__arcs,
+.sheet[data-open],
+.sheet[data-open] + .tree__arcs {
+  display: block;
+}
+
+.tree__arcs {
+  --links: var(--state-links, 1);
+  grid-column: 1;
+  grid-row: 1 / calc(var(--rows) + 1);
+  width: var(--arcs);
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* First the links of the file, then the links of the files it links to. */
+
+.tree__arc {
+  --q: clamp(0, calc(var(--links) * 2), 1);
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--q));
+}
+
+.tree__arc[data-hop='2'] {
+  --q: clamp(0, calc(var(--links) * 2 - 1), 1);
+  stroke-width: 1;
+}
+
+/* A dot at each end of an arc. It shows when the arc gets there. */
+
+.tree__end {
+  fill: var(--accent);
+  opacity: clamp(0, calc(var(--links) * 12), 1);
+}
+
+.tree__end[data-hop='1'] {
+  opacity: clamp(0, calc(var(--links) * 12 - 5), 1);
+}
+
+.tree__end[data-hop='2'] {
+  opacity: clamp(0, calc(var(--links) * 12 - 11), 1);
+}
+
+/* The page. On a narrow window it comes below the tree: the script brings it into view when its row is pressed. */
+
+.sheet {
+  grid-column: 1 / -1;
+  grid-row: calc(var(--rows) + 1);
+  margin: 20px 0 0 calc(var(--gutter) - 4px);
+  scroll-margin-block: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--bg-raised);
+  font-family: var(--serif);
+  opacity: clamp(0, calc(var(--state-page, 1) * var(--text-rise)), 1);
+}
+
+.sheet:focus {
+  outline: none;
+}
+
+[data-keys] .sheet:focus {
+  outline: 2px solid var(--fg);
+  outline-offset: 1px;
+}
+
+.sheet__page {
+  padding: 12px 14px 16px;
+}
+
+.sheet__path {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  font: 400 0.75rem/1.4 var(--mono);
+  color: var(--fg-soft);
+  overflow-wrap: anywhere;
+}
+
+.sheet__path b {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+/* Each part of the page carries the colour of its reader: the coach, then you. */
+
+.sheet__part {
+  --tone: var(--accent);
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 2px solid var(--tone);
+}
+
+.sheet__part--you {
+  --tone: var(--warm);
+}
+
+.sheet__reader,
+.sheet__plain {
+  font: 500 0.6875rem/1.35 var(--mono);
+  color: var(--tone);
+}
+
+.sheet__reader:not(:last-child) {
+  margin-bottom: 5px;
+}
+
+.sheet__reader span,
+.sheet__plain {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.sheet__plain {
+  margin-top: 10px;
+  color: var(--fg-soft);
+}
+
+.sheet__link {
+  overflow-wrap: anywhere;
+}
+
+/*
+ * The frontmatter as a list of properties: the name as the file has it, and
+ * the value by its type.
+ */
+
+.props {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, max-content) minmax(0, 1fr);
+  column-gap: 14px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.props__row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding-block: 4px;
+  border-top: 1px solid var(--rule);
+}
+
+.props__row:first-child {
+  border-top: 0;
+}
+
+.props dt {
+  font: 400 0.6875rem/1.9 var(--mono);
+  color: var(--fg-soft);
+}
+
+.props dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.props time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The status: a ring, filled while the file is active. */
+
+.props__status::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.5em;
+  border: 1.5px solid var(--fg-soft);
+  border-radius: 50%;
+}
+
+.props__status[data-status='active']::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.props__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 5px;
+}
+
+.props__tags li {
+  padding: 0 0.75em;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--bg);
+  font: 400 0.6875rem/1.75 var(--mono);
+}
+
+.props__tags li::before {
+  content: '#';
+  color: var(--fg-soft);
+}
+
+/* A link that does not stand in a sentence is as high as a target has to be. */
+
+.props .sheet__link {
+  display: block;
+  font: 400 0.75rem/2 var(--mono);
+}
+
+.sheet__title {
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+.sheet__text {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.sheet__text + .sheet__text {
+  margin-top: 0.35em;
+}
+
+.sheet__list {
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.sheet__original {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--fg-soft);
+}
+
+.sheet__original span {
+  font: 400 0.75rem/1.4 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.sheet__outline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9em;
+  margin-top: 3px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--fg-soft);
+}
+
+.sheet__outline .sheet__link {
+  display: inline-block;
+  line-height: 1.6;
+}
+
+@media (min-width: 900px) {
+  .folder {
+    grid-template-columns: var(--arcs) minmax(0, clamp(21rem, 30vw, 26rem)) minmax(0, 1fr);
+  }
+
+  .folder__label {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    padding-left: 6px;
+  }
+
+  .folder__label span {
+    display: inline;
+    margin-left: 0.8em;
+  }
+
+  .folder__hint {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  /* The tree spans all columns, so that the page stands next to the rows and has their height. */
+  .tree {
+    --step: 16px;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    margin-left: 0;
+  }
+
+  .sheet {
+    grid-column: 3;
+    grid-row: 1 / -1;
+    margin: 0;
+    border-radius: 0 3px 3px 0;
+    transform: translateX(calc((1 - var(--state-page, 1)) * -18px));
+  }
+
+  .sheet__page {
+    padding: 18px 24px 24px;
+  }
+
+  .sheet__part {
+    margin-top: 16px;
+    padding-left: 14px;
+  }
+
+  .sheet__reader:not(:last-child) {
+    margin-bottom: 7px;
+  }
+
+  .sheet__plain {
+    margin-top: 16px;
+  }
+
+  .sheet__title {
+    font-size: 1.5rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .sheet__text {
+    max-width: 30rem;
+    font-size: 1.1875rem;
+  }
+
+  .sheet__outline {
+    display: block;
+    margin-top: 8px;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+}
+
+/*
+ * Next to a tree that is higher than the window, the page stays in view, and
+ * a page that is higher than the window scrolls in its own box. The second
+ * value of `max()` is far above each height while the tree fits the window.
+ */
+@media (min-width: 900px) {
+  .sheet__page {
+    --room: calc(100svh - var(--header));
+    position: sticky;
+    top: var(--header);
+    max-height: max(var(--room), calc((var(--room) - var(--rows) * var(--row)) * 1000));
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}

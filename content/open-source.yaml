@@ -1,0 +1,23 @@
+menu: Open source
+kicker: Open source
+# One line of the headline per entry.
+headline:
+  - The code is open.
+  - The files are yours.
+# The facts of the sheet, from the README of the plugin.
+facts:
+  - term: License
+    value: Apache-2.0
+  - term: Server
+    value: Zato has none
+  - term: Telemetry
+    value: Zato collects none
+  - term: Your files
+    value: Markdown files in a folder on your machine
+actions:
+  primary:
+    label: Zato on GitHub
+    link: repository
+  secondary:
+    label: Where your data goes
+    link: "#q-data"

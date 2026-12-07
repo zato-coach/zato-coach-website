@@ -1,0 +1,67 @@
+menu: Analysts
+headline: A team of analysts.
+# Studies, dashboards and tools are in beta. The tag stands next to the headline.
+beta: Beta
+lead: >
+  Some questions need code. The coach hands them to a subagent that builds a
+  study, a dashboard or a small tool in your workspace. You ask in one paragraph.
+speaker: Bob
+verb: asks
+# The label that opens the numbers of a chart as a table.
+table: Numbers as a table
+# One case per kind: what Bob asked and what was built. Each prompt is a line of
+# Bob in a session document of the demo workspace, and each number is from the
+# snapshot of the demo workspace. {..} are numbers of the snapshot.
+study:
+  kind: Study
+  # The result in one sentence. `metric` and `group` name the one difference of
+  # the study that is clear: its 95 % confidence interval does not include
+  # zero. The build stops when the study has another clear difference, or none.
+  finding:
+    metric: hrv_next_am_ms
+    group: interval
+    text: >
+      Morning HRV is {lower} ms lower after interval days than after rest or
+      easy days (95 % CI {low} to {high}). Long endurance days and resting
+      heart rate show no clear difference.
+  # The measures and the types of day, by their names in the tables of the study.
+  metrics:
+    hrv_next_am_ms:
+      name: HRV the next morning
+      unit: ms
+    rhr_next_am_bpm:
+      name: Resting heart rate the next morning
+      unit: bpm
+  groups:
+    easy: Rest or easy days
+    endurance: Long endurance days
+    interval: Interval days
+  type: Type of day
+  mornings: mornings
+  reference: reference
+  mean: mean
+  interval: 95 % CI
+  range: "{low} to {high}"
+  difference: difference to the reference
+  legend:
+    morning: one morning
+    estimate: mean with its 95 % confidence interval
+    reference: mean of the reference
+    difference: "Numbers: difference to the reference (95 % CI)"
+dashboard:
+  kind: Dashboard
+  finding: Training load per week, by discipline.
+  source: "{metric}, {weeks} weeks from {from} to {to}."
+  series:
+    run: Run
+    bike: Bike
+    swim: Swim
+    strength: Strength
+  total: Total
+  week: Week of {date}
+tool:
+  kind: Tool
+  # From the summary of the document of the tool.
+  finding: Splits a pool swim into its swim segments with distance, time and pace per 100 m.
+  sample: Its output for the sample swim of its tests.
+  columns: ["#", dist, time, /100m]

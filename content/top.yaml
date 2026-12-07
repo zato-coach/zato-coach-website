@@ -1,0 +1,41 @@
+menu: Top
+# The headline is `headline_stem` plus one term. The first term is the base:
+# it shows without the script and with reduced motion, and the social preview
+# shows it (`npm run images` draws it, `social_image_alt` in site.yaml quotes it).
+# The others take its place in turn.
+# Each term must fit the headline on one line: `npm run measure` checks it.
+headline_stem: A coach that
+headline_terms:
+  - happens to be an AI.
+  - knows your context.
+  - is always there.
+  - follows a method.
+  - remembers.
+  - connects your platforms.
+  - sees your data.
+  - runs the numbers.
+lead: >
+  Zato is a plugin that turns Claude Code into your health and training coach.
+  The coach is an agent, and the plugin brings its instructions, commands and
+  connectors.
+lead_strong: Open source.
+# One row each. {platforms} are the names of the platforms in data.yaml.
+facts:
+  - Connects to {platforms} and any other platform that you can find an MCP server for
+  - Apache-2.0 license
+# One button, then the text links.
+actions:
+  primary:
+    label: See how it works
+    link: "#agent"
+  more:
+    - label: Read the code
+      link: repository
+    - label: Read the white paper
+      link: white_paper
+figure:
+  caption: The Zato logo is one lap of the coaching loop.
+  alt: >
+    The Zato logo: a comet that runs one lap of a running track. The lap has
+    four steps in this order: plan, train, review, learn. A small robot head
+    stands inside the lap: the coach is an agent.
