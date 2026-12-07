@@ -1,0 +1,747 @@
+.loop {
+  --travel: 110svh;
+  padding-inline: var(--gutter);
+}
+
+.loop__travel,
+.scopes {
+  max-width: var(--page);
+  margin-inline: auto;
+}
+
+/* Without the script, with reduced motion, or in a window that is too low, the stage is a normal block. */
+
+.loop__stage {
+  padding-block: clamp(72px, 12vh, 128px) clamp(32px, 6vh, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 2.4vh, 24px);
+}
+
+.loop__text {
+  display: contents;
+}
+
+.loop__headline {
+  font-size: clamp(2.25rem, 1rem + 3.6vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.loop__lead {
+  max-width: 30rem;
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+  line-height: 1.4;
+}
+
+.loop__lead strong {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.lap--stage {
+  order: 1;
+  width: min(100%, 380px);
+  justify-self: center;
+}
+
+.steps {
+  order: 2;
+  display: grid;
+  gap: clamp(8px, 1.5vh, 14px);
+}
+
+.step {
+  padding-left: 14px;
+  border-left: 2px solid var(--rule);
+  transition:
+    opacity 220ms var(--ease),
+    border-color 220ms var(--ease);
+}
+
+.step__name {
+  font: 500 0.75rem/1.3 var(--mono);
+  transition: color 220ms var(--ease);
+}
+
+.step__name span {
+  margin-left: 0.7em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--fg-soft);
+}
+
+.step[data-step='train'] .step__name span,
+.lap--stage .lap__label[data-station='train'] .lap__label-note {
+  color: var(--warm);
+}
+
+.step__example {
+  margin-top: 3px;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--fg-soft);
+  transition: color 220ms var(--ease);
+}
+
+/* Live: the stage stays in view and the scroll position runs the lap. */
+
+.loop[data-live] .loop__travel {
+  height: var(--pinned);
+}
+
+.loop[data-live] .loop__stage {
+  position: sticky;
+  top: var(--header);
+  height: calc(100svh - var(--header));
+  padding-block: clamp(14px, 2.6vh, 32px);
+  align-content: center;
+}
+
+/* The figure comes first: it arrives from the section above before the text does. */
+.loop[data-live] .lap--stage {
+  order: -1;
+  width: auto;
+  height: min(40svh, 100vw - 2 * var(--gutter));
+}
+
+.loop[data-live] .step {
+  grid-area: 1 / 1;
+}
+
+.loop[data-live] .step:not([data-on]) {
+  opacity: 0;
+}
+
+.loop[data-live] .step[data-on] {
+  border-color: var(--accent);
+}
+
+.loop[data-live] .step[data-on] .step__name {
+  color: var(--accent);
+}
+
+.loop[data-live] .step[data-on] .step__example {
+  color: var(--fg);
+}
+
+/* The step in the text and its station on the track light up together. */
+
+.loop[data-live] .lap__label {
+  color: var(--fg-soft);
+}
+
+.loop[data-live] .lap__label[data-active] {
+  color: var(--accent);
+}
+
+.lap__tick {
+  transition: stroke 240ms var(--ease);
+}
+
+.loop[data-live] .lap__tick[data-active] {
+  stroke: var(--accent);
+  stroke-width: 2px;
+}
+
+/* The agent arrives with the mark and goes. */
+.loop .lap__agent {
+  opacity: clamp(0, calc(1 - 1.6 * var(--arriving, 1)), 1);
+}
+
+/* The ride, outside the track. Without the script it is ridden. */
+
+.lap__minute {
+  stroke: var(--warm);
+  transition:
+    stroke 200ms var(--ease),
+    opacity 200ms var(--ease);
+}
+
+.lap__minute:not(.lap__minute--hard) {
+  opacity: 0.55;
+}
+
+.loop[data-live] .lap__minute:not([data-on]) {
+  stroke: var(--fg-soft);
+}
+
+.loop[data-live] .lap__minute:not([data-drawn]) {
+  opacity: 0;
+}
+
+.lap__tag {
+  padding: 0.25em 0.35em;
+  font: 500 calc(0.6875 * var(--figure-rem)) / 1 var(--mono);
+  color: var(--fg-soft);
+  opacity: var(--plan, 1);
+  transition: opacity 200ms var(--ease);
+}
+
+/* What the review finds, below the review station. */
+
+.lap__readout {
+  position: absolute;
+  left: calc(-1.5 * var(--figure-rem));
+  top: 100%;
+  padding: 0.1em 0.45em;
+  font: 400 calc(0.75 * var(--figure-rem)) / 1.55 var(--mono);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--fg);
+  opacity: var(--readout, 1);
+  transition: opacity 220ms var(--ease);
+}
+
+.lap__readout-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.lap__readout-row + .lap__readout-row,
+.lap__trend[data-row='1'] {
+  color: var(--warm);
+}
+
+.lap__arrow {
+  flex: none;
+  width: 0.55em;
+  height: 0.7em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lap__arrow--up {
+  transform: scaleY(-1);
+}
+
+/* These lines draw by their length, so their stroke scales with the figure. */
+
+.lap__handover,
+.lap__flow,
+.lap__trend {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.16px;
+  vector-effect: none;
+}
+
+.lap__handover {
+  stroke-dasharray: 0.05 0.05;
+  opacity: var(--handover, 1);
+}
+
+.lap__flow,
+.lap__trend {
+  stroke-dasharray: 1;
+}
+
+.lap__flow--write {
+  stroke-dashoffset: calc(1 - var(--write, 1));
+}
+
+.lap__flow--read {
+  stroke-dashoffset: calc(1 - var(--read, 1));
+}
+
+/* The finding shows while the review draws it. Then the pin takes its place. */
+.lap__finding {
+  opacity: calc(var(--finding, 0) * (1 - var(--pin, 1)));
+  transition: opacity 240ms var(--ease);
+}
+
+.lap__trend {
+  color: var(--fg);
+  stroke: currentColor;
+  stroke-width: 0.3px;
+  stroke-linecap: round;
+  stroke-dashoffset: calc(1 - var(--trend, 1));
+}
+
+.lap__trend-start {
+  fill: var(--fg-soft);
+}
+
+.lap__trend-end {
+  fill: var(--fg);
+  opacity: var(--trend-end, 1);
+}
+
+.lap__trend-end[data-row='1'] {
+  fill: var(--warm);
+}
+
+/*
+ * The pin in the infield: the place of its file and its title. Each shows
+ * from the width of the figure at which it is whole: the title with two whole
+ * lines, the place on one line. A smaller pin is a card without text.
+ */
+
+.lap__pin {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3em;
+  padding-inline: clamp(5px, 1.7cqi, 12px);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--bg-raised);
+  overflow: hidden;
+  opacity: var(--pin, 1);
+  transition: opacity 240ms var(--ease);
+}
+
+.lap__pin-path {
+  font: 400 clamp(0.5rem, 1.6cqi, 0.6875rem) / 1.2 var(--mono);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.lap__pin-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: clamp(0.59375rem, 2.25cqi, 0.875rem);
+  line-height: 1.16;
+  color: var(--fg);
+}
+
+@container (max-width: 449px) {
+  .lap__pin-path span {
+    display: none;
+  }
+}
+
+@container (max-width: 339px) {
+  .lap__pin-path {
+    display: none;
+  }
+}
+
+@container (max-width: 259px) {
+  .lap__pin-title {
+    display: none;
+  }
+}
+
+@container (min-width: 500px) {
+  .lap__pin-title {
+    -webkit-line-clamp: 4;
+  }
+}
+
+/* The start of the next lap. */
+
+.lap__next {
+  fill: var(--bg);
+  stroke: var(--accent);
+  opacity: var(--ring, 1);
+}
+
+/* The counter is above its point. The distance keeps its size when the body is scaled, as the counter does. */
+.lap__counter {
+  --lift: calc(1.5 * var(--figure-rem));
+  transform: translate(var(--tx), calc(var(--ty) - var(--lift) / var(--zoom, 1))) scale(calc(1 / var(--zoom, 1)));
+  padding: 0.35em 0.45em;
+  font: 500 calc(0.75 * var(--figure-rem)) / 1 var(--mono);
+  white-space: nowrap;
+  color: var(--fg-soft);
+}
+
+.lap__counter span {
+  color: var(--accent);
+}
+
+.lap__next-start {
+  display: block;
+  margin-top: 0.5em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: var(--next, 1);
+  transition: opacity 240ms var(--ease);
+}
+
+/* Scopes */
+
+.scopes {
+  padding-block: clamp(28px, 5vh, 48px) clamp(64px, 12vh, 128px);
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(16px, 3vh, 28px) 8px;
+}
+
+.scopes__title {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+.scopes .motion-toggle {
+  margin: -6px -8px 0 0;
+}
+
+.scopes__track,
+.scopes__caption {
+  grid-column: 1 / -1;
+}
+
+/*
+ * The track around the scopes: two fine lines, and a narrow lane between
+ * them. The outer line is the edge of the track, the inner one the edge of
+ * the wheel. Both bend around the same centres.
+ */
+
+.scopes__track {
+  --lane: 9px;
+  --bend: 3rem;
+  position: relative;
+  padding: var(--lane);
+  border: 1px solid var(--rule);
+  border-radius: var(--bend);
+}
+
+.scopes__wheel {
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--bend) - var(--lane) - 1px);
+  container-type: inline-size;
+}
+
+/* A command is on the lane, in the middle of a straight: the first on the upper one, the last on the lower one. */
+
+.scopes__command {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--lane) / 2);
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  padding: 0.2em 0.9em;
+  background: var(--bg);
+  font: 500 0.8125rem/1.2 var(--mono);
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+.scopes__command:last-child {
+  top: calc(100% - var(--lane) / 2);
+}
+
+.scopes__command code {
+  font-size: inherit;
+}
+
+/*
+ * The way of a lap, as four small marks in the lane: to the right after the
+ * command of the upper straight, down at the right end, to the left after
+ * the command of the lower straight, up at the left end.
+ */
+
+.scopes__command::after,
+.scopes__track::before,
+.scopes__track::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border: solid var(--fg-soft);
+  border-width: 1px 1px 0 0;
+}
+
+.scopes__command::after {
+  left: calc(100% + 10px);
+  transform: translate(-75%, -50%) rotate(45deg);
+}
+
+.scopes__track::after {
+  right: calc(var(--lane) / 2);
+  transform: translate(50%, -75%) rotate(135deg);
+}
+
+.scopes__command:last-child::after {
+  left: auto;
+  right: calc(100% + 10px);
+  transform: translate(75%, -50%) rotate(-135deg);
+}
+
+.scopes__track::before {
+  left: calc(var(--lane) / 2);
+  transform: translate(-50%, -25%) rotate(-45deg);
+}
+
+.scopes__window {
+  padding: 16px 18px;
+}
+
+.scopes__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px 20px;
+}
+
+.scopes__list[aria-hidden],
+.scopes__turn {
+  display: none;
+}
+
+.scope {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+}
+
+/*
+ * The wheel. Each scope has a slot. The slot in the middle is on a plate and
+ * has the full strength. A turn moves the row one slot to the left, then it
+ * rests. The ends of the track are half circles. The wheel has five slots:
+ * the place of the row and `scopes-turn` count on that, and the build stops
+ * when the copy has another number of scopes (Loop.wheelSlots).
+ *
+ * A hand turns the wheel too (src/client/ScopeWheel.ts). The script then
+ * holds the row (`data-held`) and says how far the wheel is turned: `--turn`,
+ * in slots. When it lets go, the wheel turns on from the scope `--from`. A
+ * swipe up or down over the wheel scrolls the page: `touch-action`.
+ *
+ * While the visitor has paused the motion, the scopes are the row as built:
+ * a wheel that stands still shows only the scopes that fit its window.
+ */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js:not([data-motion-paused]) .scopes__track {
+    --bend: 999px;
+  }
+
+  .js:not([data-motion-paused]) .scopes__window {
+    --slot: max(13.5rem, 20cqi);
+    --side: calc(50% - var(--slot) / 2);
+    --dim: rgb(0 0 0 / 0.72);
+    position: relative;
+    padding: 20px 0;
+    overflow: clip;
+    touch-action: pan-y pinch-zoom;
+    cursor: grab;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--dim) min(3rem, var(--side)),
+      var(--dim) var(--side),
+      #000 var(--side),
+      #000 calc(100% - var(--side)),
+      var(--dim) calc(100% - var(--side)),
+      var(--dim) calc(100% - min(3rem, var(--side))),
+      transparent
+    );
+  }
+
+  .js:not([data-motion-paused]) .scopes__window::before {
+    content: '';
+    position: absolute;
+    inset: 7px var(--side);
+    z-index: -1;
+    border-radius: 12px;
+    background: var(--bg-raised);
+  }
+
+  .js:not([data-motion-paused]) .scopes__window:active {
+    cursor: grabbing;
+  }
+
+  /* A turn and the rest after it take a fifth of the 20 seconds. */
+  .js:not([data-motion-paused]) .scopes__row {
+    display: flex;
+    width: max-content;
+    margin-left: calc(50cqi - 2.5 * var(--slot));
+    animation: scopes-turn 20s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+    animation-delay: calc(var(--from, 0) * -4s);
+  }
+
+  .js:not([data-motion-paused]) .scopes__row[data-held] {
+    transform: translateX(calc(var(--turn) * -10%));
+    animation: none;
+  }
+
+  .js:not([data-motion-paused]) .scopes__list,
+  .js:not([data-motion-paused]) .scopes__list[aria-hidden] {
+    display: flex;
+    gap: 0;
+  }
+
+  .js:not([data-motion-paused]) .scope {
+    width: var(--slot);
+    padding-inline: 12px;
+    grid-template-columns: 40px auto;
+    justify-content: center;
+  }
+
+  /*
+   * The two buttons that turn the wheel by one scope. Each is at an end of
+   * the lane, in the place of the mark of the lap, and shows the way of its
+   * turn. The buttons have a box only here, from the styles alone. The
+   * script does not show them: an absolutely placed box that comes in the
+   * frame in which the stages decide stops the scroll anchoring of Firefox
+   * for that frame, and a load with a hash near the page end then lands at
+   * the page end.
+   */
+
+  .js:not([data-motion-paused]) .scopes__track::before,
+  .js:not([data-motion-paused]) .scopes__track::after {
+    content: none;
+  }
+
+  .js:not([data-motion-paused]) .scopes__turn {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: calc(var(--lane) / 2);
+    z-index: 1;
+    width: 28px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--fg-soft);
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+  }
+
+  .js:not([data-motion-paused]) .scopes__turn[data-turn='1'] {
+    left: calc(100% - var(--lane) / 2);
+  }
+
+  .js:not([data-motion-paused]) .scopes__turn:hover {
+    color: var(--accent);
+  }
+
+  .js:not([data-motion-paused]) .scopes__turn::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    border: solid currentColor;
+    border-width: 1px 1px 0 0;
+    transform: translate(-25%, -50%) rotate(-135deg);
+  }
+
+  .js:not([data-motion-paused]) .scopes__turn[data-turn='1']::before {
+    transform: translate(-75%, -50%) rotate(45deg);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .js:not([data-motion-paused]) .scopes__window:hover .scopes__row {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes scopes-turn {
+  0%,
+  15.5% {
+    transform: translateX(0);
+  }
+
+  20%,
+  35.5% {
+    transform: translateX(-10%);
+  }
+
+  40%,
+  55.5% {
+    transform: translateX(-20%);
+  }
+
+  60%,
+  75.5% {
+    transform: translateX(-30%);
+  }
+
+  80%,
+  95.5% {
+    transform: translateX(-40%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.scope__lap {
+  grid-row: 1 / span 2;
+  width: 40px;
+  height: 40px;
+}
+
+.scope__lap .lap__lane {
+  stroke: var(--fg-soft);
+}
+
+.scope__name {
+  align-self: end;
+  font: 500 0.75rem/1.2 var(--mono);
+}
+
+.scope__example {
+  align-self: start;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--fg-soft);
+}
+
+.scopes__caption {
+  font: 400 0.75rem/1.5 var(--mono);
+  color: var(--fg-soft);
+}
+
+@media (min-width: 900px) {
+  .loop__stage {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(32px, 5vw, 88px);
+    align-items: center;
+  }
+
+  .loop__text {
+    display: grid;
+    gap: clamp(12px, 2.2vh, 22px);
+  }
+
+  .lap--stage,
+  .loop[data-live] .lap--stage {
+    order: 1;
+    width: min(100%, 100svh - var(--header) - 72px, 620px);
+    height: auto;
+  }
+
+  .steps {
+    margin-top: clamp(2px, 1vh, 10px);
+  }
+
+  .loop[data-live] .step {
+    grid-area: auto;
+  }
+
+  .loop[data-live] .step:not([data-on]) {
+    opacity: 0.75;
+  }
+
+  .lap--stage .lap__label-note {
+    display: block;
+  }
+
+  .lap__readout {
+    left: 0;
+  }
+
+  .lap__counter {
+    --lift: 2.7rem;
+  }
+}

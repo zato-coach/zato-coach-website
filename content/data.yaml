@@ -1,0 +1,45 @@
+menu: Your platforms
+headline: Works with the platforms you already use.
+lead: >
+  The coach reads your workouts when a question needs them. Where a platform
+  accepts it, the coach writes planned workouts back.
+# The platforms that have a connector in the plugin. `more` ends the list:
+# the list is open. `current` is the platform of the demo workspace: one of
+# `names`. A test compares it with the snapshot.
+platforms:
+  names: [Garmin Connect, Intervals.icu, TrainingPeaks, Hevy]
+  more: "..."
+  current: Intervals.icu
+  note: >
+    Connectors for these platforms ship with the plugin. They are a starting
+    point: a Claude-native connector or any other MCP server connects other
+    platforms.
+    [How a platform connects](platforms_guide)
+# The figure: one ride on the platform, the coach, and one session document in the workspace.
+# {day}, {minutes} and {load} are from the session document
+# coaching-sessions/2026/261119-review-session-bike-threshold of the demo workspace.
+# {next_day} is the day of the ride that the review changes, and {next_workout}
+# is the workout it gets. `says` is from the summary of the session document.
+# A test checks it.
+# `alt` says what the lines between the three show. A screen reader reads it in
+# place of the labels on the lines.
+figure:
+  alt: >
+    The coach reads the ride from the platform and changes a planned workout
+    there. It writes down what it learns in a session document in the
+    workspace.
+  platform:
+    ride: Ride of {day}
+    totals: "{minutes} min, load {load}"
+    workout: Workout of {next_day}
+    change: "{next_workout}"
+    caption: Live platform data stays on the platform.
+  coach: The coach
+  lanes:
+    read: reads
+    back: writes back
+    keep: writes down
+  workspace:
+    label: Bob's workspace
+    says: Interval 1 started too hard (241 W), interval 2 faded to 215 W in the last 3 min.
+    caption: The workspace keeps what the coach learns.

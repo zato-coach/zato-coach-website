@@ -1,0 +1,50 @@
+menu: Under the hood
+headline: How Claude Code becomes your coach.
+lead: >
+  The plugin gives Claude Code the coach persona and the method. Your workspace
+  gives it what the coach knows about you. The coach loads that in three
+  layers, not all at once.
+# The figure: a pyramid. Its tip is the file of the plugin. Below it are the
+# files of the demo workspace, one page each: `context/`, then every other
+# folder. A page that is lit is loaded. {files}, {context}, {start} and {rest}
+# are counted from the snapshot of the demo workspace.
+persona: agent-instructions.md
+# Where the files of a tier come from. Each stands at the side of its tier.
+sources:
+  plugin:
+    name: Plugin
+    note: persona, skills, hooks
+  workspace:
+    name: Bob's workspace
+    note: "{files} Markdown files"
+# One layer per state of the figure, next to its tier. The figure counts the
+# number in front of `count`.
+layers:
+  - state: always
+    name: Always loaded
+    count: files, in full
+    line: The coach persona from the plugin and the files in `context/`.
+  - state: start
+    name: Loaded at session start
+    count: files, frontmatter only
+    line: A digest of summaries and titles, read from the frontmatter of your documents.
+  - state: need
+    name: Looked up when needed
+    count: files on disk
+    line: The coach opens a full file when a topic needs it. Here it opens a study.
+# What the pyramid stands on: the rules of the workspace.
+ground:
+  - name: Fixed structure
+    line: The plugin tells the coach how to build, grow and navigate the workspace.
+  - name: Frontmatter
+    line: "Each document starts with frontmatter: a summary or a title, and in most cases tags. They are the index of the workspace."
+  - name: Wikilinks
+    line: Documents link to each other. The coach follows the links.
+# What each tier shows, for a screen reader.
+alt:
+  persona: "The tip of the pyramid: agent-instructions.md, the coach persona. It comes from the plugin."
+  context: "The tier below: the {context} files of context/ in Bob's workspace."
+  rest: >
+    The base: the other {rest} files of Bob's workspace, one page each, by
+    folder. {start} pages show their frontmatter only. One page, a study, is
+    open in full.

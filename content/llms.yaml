@@ -1,0 +1,32 @@
+# The file /llms.txt for LLMs and agents (llmstxt.org). The build writes it as Markdown.
+# In a line with { }, a note with a comma or ": " goes in quotes.
+# `link` is a name from the links of site.yaml. The file has the full address of each link.
+title: Zato Coach
+summary: >
+  Zato Coach is an open-source AI health and training coach. It is a Claude Code
+  plugin, and it keeps its memory as Markdown files in your own workspace.
+sections:
+  - title: Install
+    links:
+      - { label: Quickstart, link: quickstart, note: "Install the plugin and onboard, in the Claude desktop app or in a terminal." }
+      - { label: Requirements, link: requirements, note: What you need before you start. }
+  - title: Docs
+    links:
+      - { label: User guide, link: user_guide, note: How to work with the coach. }
+      - { label: Architecture, link: architecture, note: How the plugin and the workspace are built. }
+      - { label: Platforms guide, link: platforms_guide, note: How to connect your training platforms. }
+      - { label: Skills guide, link: skills_guide, note: Training philosophies and other skills of the coach. }
+  - title: Demo workspace
+    links:
+      - { label: Demo workspace, link: demo, note: A sample workspace of an invented athlete. }
+  - title: Source
+    links:
+      - { label: Plugin repository, link: repository, note: The source of the plugin. }
+      - { label: License, link: license, note: The license of the plugin. }
+# The section after the others. It has a link to each legal page that has text (legal.yaml).
+# `notes` has the note of each page, by the `link` of the page in legal.yaml.
+legal:
+  title: Legal
+  notes:
+    impressum: Who runs this website.
+    privacy: How this website handles data.

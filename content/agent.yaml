@@ -1,0 +1,30 @@
+menu: The agent
+kicker: The agent
+headline: An agent and its setup.
+lead: >
+  The coach talks with you, reads your platforms, and keeps a workspace that it
+  shares with you. Drop any document into the inbox, and the coach files it in
+  the workspace.
+# The figure: the robot head is the coach. The names of the platforms are the
+# list in data.yaml: {platforms}. {files} are the files of the inbox below.
+# A screen reader reads `alt` in place of the figure.
+figure:
+  alt: >
+    A robot head in the middle: the coach. Dashed lines lead from the coach to
+    your platforms: {platforms} and others. A speech bubble goes from the coach
+    to you. One line leads from the coach to your workspace. A second line
+    leads from you through an inbox to your workspace. Examples of files that
+    you drop into the inbox: {files}.
+  you: You
+  # The inbox, with examples of what you drop into it. The figure has room for
+  # three, from the top down, with 17 letters each at most: a longer one meets
+  # the head or the workspace on a phone.
+  inbox:
+    label: Inbox
+    files:
+      - bike fit protocol
+      - performance test
+      - doctor's letter
+  workspace:
+    label: Your workspace
+    note: Markdown files on your machine

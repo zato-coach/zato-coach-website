@@ -1,0 +1,18 @@
+# The footer of every page.
+note: >
+  Zato is a training tool. It is not a medical device and does not replace a
+  doctor, physiotherapist or other health professional.
+license: Zato is open source under the [Apache-2.0 license](license).
+# After these links the footer has a link to each legal page that has text (legal.yaml).
+links:
+  - { label: GitHub, link: repository }
+  - { label: User guide, link: user_guide }
+  - { label: White paper, link: white_paper }
+# The copyright line. After each name of `people` the line shows the LinkedIn
+# mark, as a link to the LinkedIn page of that person. `people` is in the order
+# of the line. `name` is the name as the line has it, `link` is a name from the
+# links of site.yaml, and `label` is the name of the link.
+copyright: "© 2026 Helge Esch & Josua Sassen"
+people:
+  - { name: Helge Esch, label: Helge Esch on LinkedIn, link: linkedin_helge }
+  - { name: Josua Sassen, label: Josua Sassen on LinkedIn, link: linkedin_josua }

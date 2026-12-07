@@ -1,0 +1,100 @@
+/* Questions: each one opens its answer. */
+
+.questions {
+  padding: clamp(56px, 10vh, 104px) var(--gutter);
+}
+
+.questions__inner {
+  max-width: var(--page);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(24px, 4.4vh, 44px);
+}
+
+.questions__list {
+  border-top: 1px solid var(--fg);
+}
+
+.qa {
+  border-bottom: 1px solid var(--rule);
+}
+
+.qa__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: clamp(13px, 1.9vh, 17px);
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  line-height: 1.25;
+  letter-spacing: -0.006em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.qa__question::-webkit-details-marker {
+  display: none;
+}
+
+.qa__question:hover {
+  color: var(--accent);
+}
+
+/* A plus while the answer is closed, a minus while it is open. */
+.qa__question::after {
+  content: '';
+  flex: none;
+  width: 13px;
+  height: 13px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+}
+
+.qa[open] > .qa__question::after {
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat;
+}
+
+.qa__answer {
+  display: grid;
+  gap: 12px;
+  max-width: 40rem;
+  padding-bottom: clamp(18px, 3vh, 26px);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.qa__answer a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.qa__answer a:hover {
+  color: var(--fg);
+}
+
+.qa__rows > div {
+  display: grid;
+  gap: 2px 20px;
+  padding-block: 9px;
+  border-top: 1px solid var(--rule);
+}
+
+.qa__rows dt {
+  font: 500 0.75rem/1.5 var(--mono);
+  color: var(--fg-soft);
+}
+
+@media (min-width: 900px) {
+  .questions__inner {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: clamp(24px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .qa__rows > div {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    align-items: baseline;
+  }
+}

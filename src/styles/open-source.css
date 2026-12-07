@@ -1,0 +1,69 @@
+/* Open source: a headline and a sheet of facts. */
+
+.open-source {
+  padding: clamp(56px, 9vh, 96px) var(--gutter);
+}
+
+.open-source__inner {
+  max-width: var(--page);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(28px, 5vh, 52px);
+}
+
+.open-source__head {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: clamp(12px, 2.2vh, 22px);
+}
+
+.open-source__line {
+  display: block;
+}
+
+.open-source__actions {
+  margin-top: clamp(6px, 1.4vh, 14px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.6rem;
+}
+
+/* The sheet: one row per fact, the term in mono, the fact in serif. */
+
+.facts {
+  border-top: 1px solid var(--fg);
+}
+
+.facts__row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  align-items: baseline;
+  gap: 4px 16px;
+  padding-block: clamp(12px, 2vh, 18px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts dt {
+  font: 500 0.75rem/1.3 var(--mono);
+  color: var(--fg-soft);
+}
+
+.facts dd {
+  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.008em;
+}
+
+@media (min-width: 900px) {
+  .open-source__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(24px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .facts {
+    margin-top: 1.6rem;
+  }
+}

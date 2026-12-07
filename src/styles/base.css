@@ -1,0 +1,158 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html.js {
+  scroll-padding-top: var(--header);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure,
+table {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* The keyboard brings a link or a control into view with some distance to the edge of the window, so that its ring shows whole. */
+a,
+button,
+summary,
+.pick {
+  scroll-margin-block: 12px;
+}
+
+section {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * A radio button that is not drawn: its label shows the choice. The button has
+ * the box of the grid cell of its label, so that the browser scrolls to the
+ * label when the button gets the focus.
+ */
+.pick {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A label: capital letters, set wide. Each label has its own font. */
+.label {
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  font: 500 0.75rem/1 var(--mono);
+  color: var(--accent);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.62em 1.35em 0.7em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease);
+}
+
+.button:hover {
+  background: var(--fg);
+}
+
+/* The padding makes the link easy to hit. The margin keeps the lines where they are. */
+.link {
+  display: inline-block;
+  padding-block: 8px;
+  margin-block: -8px;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.link:hover {
+  color: var(--fg);
+}

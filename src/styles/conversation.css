@@ -1,0 +1,253 @@
+/* The conversation: two chats in chat windows, and the ride between them. */
+
+.conversation {
+  --travel: 110svh;
+}
+
+.conversation__stage {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(22px, 3.6vh, 40px);
+  padding-block: clamp(72px, 12vh, 128px);
+}
+
+.chats {
+  display: grid;
+  gap: clamp(8px, 1.4vh, 14px);
+  width: min(100%, 44rem);
+  justify-self: center;
+  container-type: inline-size;
+}
+
+[data-state]:is(.chats__ride, .chat__turn, .chat__work) {
+  opacity: clamp(0, calc(var(--p, 1) * var(--text-rise)), 1);
+  transform: translateY(calc((1 - var(--p, 1)) * 10px));
+}
+
+/* A chat: its day, then its window. */
+
+.chat {
+  display: grid;
+  gap: 6px;
+}
+
+.chat__day {
+  padding-left: 2px;
+  font: 500 0.6875rem/1.3 var(--mono);
+  color: var(--fg-soft);
+}
+
+.chat__day span {
+  margin-left: 0.6em;
+  padding: 0.12em 0.6em 0.1em;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--accent);
+}
+
+.chat__window {
+  display: grid;
+  gap: clamp(6px, 1vh, 9px);
+  padding: clamp(10px, 1.5vh, 13px) clamp(10px, 2.4vw, 16px) clamp(11px, 1.6vh, 14px);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--bg-raised);
+}
+
+/* The end of a longer chat: its window comes out of nothing. */
+.chat--earlier .chat__window {
+  padding-top: 1.4rem;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  mask-image: linear-gradient(transparent, #000 1.4rem);
+}
+
+/* A turn is a bubble, in the colour of who speaks. The coach is on the left with its head, Bob on the right with his name. */
+
+.chat__turn {
+  --tone: var(--accent);
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  justify-self: start;
+  max-width: min(92%, 35rem);
+}
+
+.chat__turn--user {
+  --tone: var(--warm);
+  flex-direction: row-reverse;
+  justify-self: end;
+}
+
+.chat__who {
+  flex: none;
+  font: 500 0.6875rem/1 var(--mono);
+  color: var(--tone);
+}
+
+.chat__turn--user .chat__who {
+  padding: 0.5em 0.7em 0.45em;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+.chat__who .agent-head {
+  display: block;
+  width: 1.5rem;
+  margin-bottom: 1px;
+  stroke-width: 2.6;
+}
+
+.chat__who .agent-head__skull {
+  fill: none;
+}
+
+.chat__speech {
+  padding: 0.4em 0.8em 0.48em;
+  border: 1px solid color-mix(in srgb, var(--tone) 36%, var(--rule));
+  border-radius: 14px 14px 14px 4px;
+  background: color-mix(in srgb, var(--tone) 6%, var(--bg-raised));
+  font-size: 0.96875rem;
+  line-height: 1.32;
+}
+
+.chat__turn--user .chat__speech {
+  border-radius: 14px 14px 4px 14px;
+}
+
+/*
+ * Work of the coach: a wide, low row in mono. In a wide chat the name of the
+ * work stands left of its notes, on one line. Its column has room for the
+ * longest name, and grows when the spacing of the text is wider.
+ */
+
+.chat__work {
+  display: grid;
+  gap: 1px 0.9em;
+  padding: 0.45em 0.85em 0.5em;
+  border: 1px dashed var(--rule);
+  border-radius: 8px;
+  font: 400 0.6875rem/1.5 var(--mono);
+  color: var(--fg-soft);
+}
+
+@container (min-width: 36rem) {
+  .chat__work {
+    grid-template-columns: minmax(18.4em, max-content) minmax(0, 1fr);
+  }
+
+  .chat__work-name {
+    white-space: nowrap;
+  }
+
+  .chat__work .chat__notes {
+    padding-left: 0;
+  }
+}
+
+.chat__work-name {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: 0.55em;
+}
+
+.chat__work-name span {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.chat__arrow {
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chat__notes {
+  display: grid;
+  gap: 1px;
+  padding-left: 1.5em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.chat__place {
+  color: var(--fg);
+}
+
+.chat__place--platform {
+  padding: 0 0.55em;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+
+/* The ride between the chats: a line with a bike on it, in the colour of your part. */
+
+.chats__ride {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding-block: 2px;
+  font: 400 0.75rem/1.3 var(--mono);
+  color: var(--warm);
+}
+
+.chats__ride::before,
+.chats__ride::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.chats__ride span {
+  font-weight: 500;
+}
+
+/* The bike rides in. */
+.chats__bike {
+  width: 1.9rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translateX(calc((var(--p, 1) - 1) * 3rem));
+}
+
+.conversation__source {
+  font: 400 0.75rem/1.5 var(--mono);
+  color: var(--fg-soft);
+}
+
+.conversation__source a:hover {
+  color: var(--accent);
+}
+
+@media (min-width: 900px) {
+  /* The head and the source stand left of the chats, around the middle of their height. */
+  .conversation__stage {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: 'head chats' 'source chats';
+    column-gap: clamp(24px, 4vw, 64px);
+  }
+
+  .conversation .head {
+    grid-area: head;
+    align-self: end;
+  }
+
+  .conversation__source {
+    grid-area: source;
+    align-self: start;
+  }
+
+  .chats {
+    grid-area: chats;
+    justify-self: end;
+  }
+}

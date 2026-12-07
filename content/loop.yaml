@@ -1,0 +1,77 @@
+menu: The loop
+eyebrow: The loop
+headline: Plan, train, review, learn.
+lead: >
+  What a review finds is written down. The next plan reads it.
+mark_note: The Zato logo is one lap of this loop.
+# One step per state of the stage. `example` is one line about the demo athlete. {race} is
+# the A race of the season in context/current-focus.md of the demo workspace. The other steps
+# are about one ride. The build takes their numbers from the session
+# coaching-sessions/2026/261119-review-session-bike-threshold: the plan is {repeats} x
+# {interval_minutes} min, {last} is the number of the last interval, {pin_title} is the title
+# of the pin that the review writes, and {next_workout} is the next threshold ride as the
+# review changed it.
+steps:
+  - station: plan
+    example: Meet Bob. He planned his season for an {race} together with the coach.
+  - station: train
+    example: Bob rides his first {repeats} x {interval_minutes} min at threshold. He can ask the coach to discuss his training whenever he wants.
+  - station: review
+    example: From interval 1 to interval {last} the power falls and the heart rate rises. The start was too hard.
+  - station: learn
+    example: "Bob approves one pin, an open question: {pin_title}"
+  - station: next
+    name: Next lap
+    note: reads the pin
+    example: The next threshold ride is {next_workout}. The coach watches the heart rate and tries to answer the pinned question during the next ride reviews.
+# The stage draws the ride of the example. The build takes the minutes of the
+# ride, its intervals and the numbers of the readout from the snapshot:
+# {ride_minutes}, {repeats} and {interval_minutes} in `alt` too.
+stage:
+  alt: >
+    A running track with four steps: plan, train, review, learn. A comet runs
+    one lap and draws the Zato logo. Outside the track are the {ride_minutes}
+    minutes of one ride with {repeats} intervals of {interval_minutes} minutes.
+    In the middle of the track is the pin
+    that the review writes and the next plan reads: an open question in the
+    folder pins/open-questions/.
+  lap_label: Lap
+  # A row of the readout: {from} is the number of the first interval of the ride, {to} the
+  # number of the last one, and {unit} the unit of the row. The stage shows "241 to 229 W".
+  readout_change: "{from} to {to} {unit}"
+  readout:
+    power: { name: Power, unit: W }
+    heart_rate: { name: Heart rate, unit: bpm }
+  # {watts} is the power at which the next ride starts.
+  next_start: "{watts} W"
+# The scopes are inside a track, from the longest to the shortest. On the upper straight of
+# the track is the command that plans, on the lower one the command that reviews: both are
+# commands of the plugin. When motion may run, the scopes are a wheel that turns to the left.
+# A visitor can turn the wheel by hand. `turn` has the names of the two buttons at the ends of
+# the track: each turns the wheel by one scope.
+# `progress` is the share of the lap of that scope that Bob has run before the day of the
+# caption: the day of the last session of the demo workspace. A test computes each share, and
+# the words of each `example`, from the season in the snapshot.
+scopes:
+  title: The same loop runs at every scope.
+  commands: { plan: /coach:plan, review: /coach:review }
+  turn: { previous: Previous scope, next: Next scope }
+  caption: >
+    Bob's laps on Dec 3, 2026. Bob is an invented athlete. His files are in
+    the demo workspace.
+  rows:
+    - name: Season
+      progress: 0.19
+      example: To the 70.3 in June
+    - name: Block
+      progress: 0.8
+      example: Rebuild, to Dec 13
+    - name: Month
+      progress: 0.61
+      example: Weeks 5 to 8
+    - name: Week
+      progress: 0.43
+      example: Week 7 of 8
+    - name: Session
+      progress: 1
+      example: One ride, reviewed

@@ -1,0 +1,172 @@
+.top {
+  --top: calc(var(--header) + clamp(28px, 6vh, 72px));
+  position: relative;
+  min-height: 100svh;
+  padding: var(--top) var(--gutter) clamp(40px, 8vh, 96px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'head' 'more' 'figure';
+  row-gap: clamp(20px, 4vh, 40px);
+  align-content: center;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.top__head {
+  grid-area: head;
+  align-self: end;
+}
+
+.top__more {
+  grid-area: more;
+  align-self: start;
+}
+
+.top__figure {
+  grid-area: figure;
+  width: min(100%, 320px);
+  justify-self: center;
+}
+
+/* On the way into the next section the agent grows, and the track and the caption make room. */
+.top .lap {
+  --grown: var(--leaving, 0);
+}
+
+.top__caption {
+  margin-top: -2%;
+  text-align: center;
+  font: 400 0.75rem/1.4 var(--mono);
+  color: var(--fg-soft);
+  transition: opacity 160ms var(--ease);
+}
+
+.top[data-mark-away] .top__caption {
+  opacity: 0;
+}
+
+.top__head {
+  container-type: inline-size;
+}
+
+/* The size follows the column so that the longest term stays on one line. With a larger font size or a wider text spacing of the browser a term takes a second line. */
+.top__title {
+  position: relative;
+  font-size: clamp(1.5rem, 9cqi, 5.75rem);
+}
+
+.top__headline {
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: -0.022em;
+}
+
+.rotor {
+  display: grid;
+}
+
+.rotor__term {
+  grid-area: 1 / 1;
+  transition:
+    opacity 260ms var(--ease),
+    transform 420ms var(--ease);
+}
+
+.rotor__term + .rotor__term {
+  display: none;
+}
+
+.rotor[data-live] .rotor__term {
+  display: block;
+  opacity: 0;
+  transform: translateY(0.3em);
+}
+
+.rotor[data-live] .rotor__term[data-state='shown'] {
+  opacity: 1;
+  transform: none;
+}
+
+.rotor[data-live] .rotor__term[data-state='gone'] {
+  transform: translateY(-0.3em);
+}
+
+.top__lead {
+  margin-top: clamp(20px, 3.4vh, 36px);
+  max-width: 33rem;
+  font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+  line-height: 1.45;
+}
+
+.top__lead strong {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.top__facts {
+  display: grid;
+  gap: 0.8em;
+  font: 400 0.8125rem/1.4 var(--mono);
+  color: var(--fg-soft);
+  text-wrap: balance;
+}
+
+/* The text links stay together when the row breaks. */
+.top__actions,
+.top__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.6rem;
+}
+
+.top__actions {
+  margin-top: clamp(20px, 3.4vh, 32px);
+}
+
+.top__links {
+  row-gap: 1rem;
+}
+
+/* The pause button: an icon after the first line of the headline, which never changes. */
+.top__pause {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.022em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.top__pause > span {
+  visibility: hidden;
+}
+
+.top__pause .motion-toggle {
+  margin: calc(0.3em - 22px) 0 0 0.04em;
+  font: inherit;
+  pointer-events: auto;
+}
+
+.js .top:not([data-run]) .lap__comet {
+  visibility: hidden;
+}
+
+@media (min-width: 900px) {
+  .top {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas: 'head figure' 'more figure';
+    grid-template-rows: auto auto;
+    column-gap: clamp(24px, 4vw, 64px);
+  }
+
+  .top__figure {
+    width: min(100%, 560px);
+    justify-self: end;
+    align-self: center;
+  }
+}
